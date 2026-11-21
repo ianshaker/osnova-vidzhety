@@ -18,9 +18,27 @@ const vy=(b,t,f)=>{let r=b.r;if(!r){r=b.r=D.createElement('textarea');r.classNam
 lc=l=>l?.map?l:l?.big?['','',l]:[l?.rol,l?.model,l?.chto||l?.tekst||'',l?.status,l?.resurs],
 row=([r,m,t,s,z])=>{const b=T[m],c=CH[s];
 return d('l',ic(R[r]||'user')+(b?`<b class="${b[1]}" title="${b[0]}">${b[0][0]}</b>`:'')+`<span>${e(t)}${z?`<small>${ic('lock')}${e(z)}</small>`:''}</span>`+(c?`<small class="${c[1]}">${c[0]}</small>`:''))},
+hw=(o,k)=>Object.hasOwn(o,String(k))&&o[k],
+lr=l=>{if(l?.map&&l[0]){const m=String(l[1]??'').toLowerCase();if(!hw(T,m)&&!(hw(R,l[0])&&l.length>3))return row(['','',l[0]+': '+l[1],l[2],l[3]]);if(hw(T,m))l=[l[0],m,...l.slice(2)]}return row(lc(l))},
+SS={got:['circle-check','готово','da'],idet:['circle-dot','идёт','sey'],zhdet:['clock','ждёт тебя','zhdet'],err:['alert-circle','ошибка','no'],zhd:['circle','в очереди','q']},
+RW={sborshchik:'собирает',ispolnitel:'делает',mekhanik:'запускает',razvedchik:'разведка',proveryayushchiy:'проверяет',opus:'главный',dizayner:'дизайн'},
+lt=l=>{const o=l&&!l.map&&typeof l=='object',a=o?[l.rol,l.model,l.chto||l.tekst,l.status,l.resurs]:l?.map?l:String(l??'').split(/:\s(.*)/s),u=o||hw(T,String(a[1]??'').toLowerCase())||hw(R,a[0])&&a.length>3,[r,m,s0,s,z]=u?a:['','',a[0],a[2],a[3]],x=u?'':String(a[1]??''),
+k=hw(SS,s)?s:/^\s*жд[её]т\s+(тебя|Яна|тво)/i.test(x)?'zhdet':/^\s*(ошибк|упал|завис|висит|сбой)/i.test(x)?'err':/^\s*(готов[оаы]?|сделан[оаы]?)(?![а-яё])(?!\s+к\s+\d)/i.test(x)?'got':/^\s*(ид[её]т|делает|работает|гоняет|собирает|правит|проверяет|чинит|чиню)(?![а-яё])/i.test(x)?'idet':/^\s*(в очереди|следом|в конце|потом|после|позже|жд[её]т)(?![а-яё])/i.test(x)?'zhd':'',
+p=x.match(/(\d+)\s*(?:\/|из)\s*(\d+)(\s*мин[а-яё]*\.?)?/i),sm=x.match(/^\s*(?:готов[оаы]?|сделан[оаы]?|ид[её]т|в очереди|жд[её]т\s+(?:тебя|Яна))(?![а-яё])[\s:,—-]*/i),sp=sm?sm[0].length:-1,P=p&&(p[3]||p.index<=sp&&!/^\s*[а-яёa-z]/i.test(x.slice(p.index+p[0].length)))?p:null,
+dt=x.replace(/^\s*(готов[оаы]?|сделан[оаы]?|ид[её]т|в очереди|жд[её]т\s+(тебя|Яна))(?![а-яё])[\s:,—-]*/i,'').replace(P?.[0]||'',' ').replace(/\s{2,}/g,' ').replace(/^[\s,;:—()-]+|[\s,;:—()-]+$/g,''),
+w=String(s0??'').trim().match(/^(.*?)\s*\(([^()]*)\)$/),t=w?.[1]?w[1]:String(s0??'').trim(),
+q=[u&&hw(RW,r)?ic(hw(R,r)||(r=='dizayner'?'palette':'user'))+RW[r]:'',w?.[1]?e(w[2]):'',e(dt)].filter(Boolean).join(' · '),S=hw(SS,k),b=hw(T,String(m??'').toLowerCase()),v=P?P[1]+(k=='got'||!P[3]?'/':' из ')+P[2]+(P[3]?' мин':''):'';
+return{k,h:t?`<div class="tk ${S?S[2]:''}" title="${[t,S&&S[1],b&&b[0],z].filter(Boolean).map(e).join(' · ')}"><i class="ti ti-${S?S[0]:'circle-dashed'} mk"></i><div><div class=tn>${e(t)}</div>${q?`<div class=td>${q}</div>`:''}</div>${v?`<b class=tv>${v}</b>`:''}</div>`:''}},
+pu=()=>{const H=Ls(M.lyudi).map(lt).filter(x=>x.h),n=H.length,K=Object.keys(SS),cl=k=>SS[k][2]=='q'?'':SS[k][2],cs=K.map(k=>[k,H.filter(x=>x.k==k).length]).filter(a=>a[1]),all=n>1&&cs.reduce((s,a)=>s+a[1],0)==n,
+pz=String(M.podzadacha??''),tm=pz.match(/\s*\(\s*[≈~]?(\d+)\s*(?:из|\/)\s*~?(\d+)\s*мин[а-яё]*\.?\s*\)/i),
+tt=(DY.match(/\b\d{1,2}:\d{2}\b/g)||[]).length==1&&!/(?:^|[\s(])(?:после|с|до|от|по)\s+\d{1,2}:\d{2}/i.test(DY),
+mm=tt&&(DY.match(/^\s*((?:(?:около|примерно|ориентир|к|в)\s+|[≈~]\s*)*)(\d{1,2}:\d{2})[\s,;—–-]*/i)||DY.match(/[\s,;—–-]*((?:(?:около|примерно|ориентир|к|в)\s+|[≈~]\s*)*)(\d{1,2}:\d{2})\s*$/i)),
+dy=mm&&DY.replace(mm[0],' ').trim()||DY,lb=/^в\s*$/i.test(mm?.[1]||'')?'в':'к',
+sy=(all?`<div class=sg>${K.map(k=>H.filter(x=>x.k==k).map(()=>`<i class="${cl(k)}"></i>`).join('')).join('')}</div><small>${cs.map(([k,c])=>`<b class="${cl(k)}">${c}</b> ${k=='err'?'с ошибкой':SS[k][1]}`).join(' · ')}</small>`:'')+(tm?`<small class=al>${ic('hourglass')}${tm[1]} из ${tm[2]} мин</small>`:'')+(M.prosnus?`<small class=al>${ic('alarm')}проснусь сам в ${e(M.prosnus)}</small>`:'');
+return ln('corner-down-right',tm?pz.replace(tm[0],'').trim():pz)+(DY?d('yt',ic('user')+d('',`<b>для тебя:</b> ${e(dy)}`)+(mm&&dy!=DY?`<b class=tm>${lb} ${mm[2]}</b>`:'')):d('er','пульс без «для тебя» — dlya: что изменится у Яна и когда'))+(sy?d('sy',sy):'')+(n?d('pg'+(n>6?' w3':''),H.map(x=>x.h).join('')):'')+(M.prosnus?'':d('er','пульс без будильника — prosnus: ЧЧ:ММ'))},
 card=()=>{const x=sh[st],K=x?.knopka;
 return d('tp',d('tt',(vs.po?PI:'')+e(vs.n)+`<small>${e(x?.n||'делаю')}</small>`)+(sh.length>1?d('pn',sh.map((y,i)=>`<button data-a=s data-i=${i}${i==st?' class=bn':''}>${y.s=='da'?'✓':i+1}</button>`).join('')):''))+
-d('sb',ln('flag',vs.it)+(x?(x.opus?row(['opus','opus',x.opus]):'')+(x.lyudi||[]).map(l=>row(l?.map&&l[0]&&!T[l[1]]?['','',l[0]+': '+l[1],l[2],l[3]]:lc(l))).join('')+ln('arrows-split',x.res)+ln('arrow-right',x.dalshe)+(K?bt('k','player-play',N[st]||tk(K)||'Делай',tk(K,'prompt')||tk(K)||'делай',N[st]):''):''))},
+d('sb',ln('flag',vs.it)+(x?(x.opus?row(['opus','opus',x.opus]):'')+(x.lyudi||[]).map(lr).join('')+ln('arrows-split',x.res)+ln('arrow-right',x.dalshe)+(K?bt('k','player-play',N[st]||tk(K)||'Делай',tk(K,'prompt')||tk(K)||'делай',N[st]):''):''))},
 nd=(v,i)=>{const c=`<b class="c ${v==vs?'sey':''}">${ic({da:'check',sey:'circle-dot',zhdet:'hand-stop'}[v.s]||(i==V.length-1?'flag':''))}</b>`;
 return v==vs?d('u w',c+d('cd',card())):d('u '+(v.s||''),c+d('pl',d('h',(v.po?PI:'')+e(v.n))+d('x',e(v.it)+(v.po?v.pr?d('pr da',ic('circle-check')+`<span title="${e(v.pr)}">проверено: ${e(v.pr)}</span>`):v.s=='da'?d('pr zhdet',ic('clipboard-list')+'<span>в проверку</span>'):'':''))))},
 dl=ln('arrow-right',M.dalshe),C=tk(o.zapustit),P=tk(o.kopirovat),KD=o.kuda||o.kopirovat?.kuda,KB=Ls(o.knopki||o.knopka),SM=String(o.smotri??'').trim(),NC=/^нечего/i.test(SM),
@@ -41,7 +59,7 @@ return[f,c<24?Math.max(5,Math.min(14,~~(c-6))):Math.min(24,~~(c-8)),Math.ceil(19
 sk=w=>{const[f,z,m,x,c]=gm(w),kp=V.slice(0,f).filter(v=>v.po).length,lp=f-kp,lb=k=>k==ci+1||k%m==0&&Math.abs(k-ci-1)>=m,U=[['da','player-play','','старт'],...f?[['da','check',(lp?lp>1?'1–'+lp:'1':'')+(kp?(lp?'<br>+':'+1–+')+kp:''),V.slice(0,f).map(v=>(v.po?'по ходу: ':'')+v.n).join('\n')]]:[],...V.slice(f).map((v,i)=>[e(v.s),{da:'check',sey:'circle-dot',zhdet:'player-pause'}[v.s],lb(i+f+1)?NL[i+f]:'',(v.po?'по ходу: ':'')+v.n,i+f==ci,v.po]),[fin?'da':'','flag','','цель']];
 return`<div class="qs${ci<0?' np':''}${z<16?' sm':''}" data-k=${[f,z,m,x]} style="--n:${U.length};--z:${z}px;--g:${z<16?1:2}px">`+U.map(([s,i,n,t,p,q])=>`<div class="qu ${s}${q?' p':''}" title="${e(t)}">${p?`<div class=qp${x?` style="left:calc(50% + ${x}px)"`:''}>ты здесь</div>`:''}${d('c',i?ic(i):'')}${d('qm',n)}</div>`).join('')+'</div>'},
 tl=(c,i,t,n,x)=>d('qt '+c,`<small>${ic(i)}${t}</small>`+(n?`<b>${e(n)}</b>`:'')+(x?d('qx',e(x)):'')),
-pl=M.puls&&d('mc pu',d('mt',ic('activity')+`<span${zc&&' class=no'} title="${e(Z)}">${zt}</span>`)+ln('corner-down-right',M.podzadacha)+(M.dlya?ln('user','для тебя: '+M.dlya):d('er','пульс без «для тебя» — dlya: что изменится у Яна и когда'))+(M.lyudi||[]).map(l=>row(lc(l))).join('')+(M.prosnus?ln('alarm','проснусь сам в '+M.prosnus):d('er','пульс без будильника — prosnus: ЧЧ:ММ'))),
+DY=String(M.dlya??'').replace(/^\s*для\s+тебя\s*[:：—–-]\s*/i,'').trim(),pl=M.puls&&d('mc pu',d('mt',ic('activity')+`<span${zc&&' class=no'} title="${e(Z)}">${zt}</span>`)+pu()),
 PJ=ec?PE:PH.filter(v=>v.s=='da'&&!v.pr),mc=mn&&d('mc',d('mt',ic('target')+`<span${zc&&' class=no'} title="${Z?e(Z):zt}">${zt}</span>`+(V.length?`<b class=mn>${nz}<small>/${V.length}</small></b>`:'')+(PH.length?d('po',ic('corner-down-right')+`по ходу ${PH.length}`+(PJ.length?` · в проверку ${PJ.length}`:'')):''))+(V.length?sk((mr.clientWidth||28)-28)+er+d('q3',fin?tl('da','circle-check',`готово: все ${nz} частей`):(pd<0?tl('','check','пока ничего не сделано'):tl('da','check','сделано · '+NL[pd],V[pd].n,V[pd].it))+
 (cu?cu.s=='sey'?tl('sey','circle-dot','сейчас · '+NL[ci],cu.n,sh.length?`шаг ${st+1} из ${sh.length}${sh[st].n?' — '+sh[st].n:''}`:M.seychas||cu.it):tl('zhdet','player-pause','ждёт тебя · '+NL[ci],cu.n,cu.it):cn<0?'':tl('','arrow-right','дальше · '+NL[cn],V[cn].n))+
 (nx<0?tl('','arrow-right','дальше · цель'):tl('','arrow-right','дальше · '+NL[nx],V[nx].n,V.length-nx-1?`потом ещё ${V.length-nx-1} и цель`:'потом цель'))):'')+tg(!1)),
@@ -97,6 +115,33 @@ PS=`
 .mc:not(.pu) .mt>span{white-space:normal}
 .pr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 @media(max-width:520px){.mt{flex-wrap:wrap;row-gap:4px}.mt>span{flex-basis:60%}.mt>.po{margin-left:24px}}`;
+const PZ=`
+.pu{gap:4px;padding:8px 12px}
+.pu .ln span{overflow-wrap:anywhere}
+.pu .mt span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+.pu .yt{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:var(--bg-warning);font-size:14px;line-height:19px}
+.pu .yt i{font-size:16px;color:var(--text-warning)}
+.pu .yt div{flex:1;min-width:0;overflow-wrap:anywhere}
+.pu .yt b{font-weight:500}
+.pu .yt .tm{flex:none;font-size:18px;line-height:22px;color:var(--text-warning)}
+.pu .sy{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:13px;line-height:18px;color:var(--text-secondary)}
+.pu .sy .sg{flex:1 1 120px}
+.pu .sg>i{flex:1;height:8px;background:var(--c,var(--text-muted))}
+.pu .sy b{font-weight:500;color:var(--c,var(--text-secondary))}
+.pu .al{white-space:nowrap;font-size:12px}
+.pu .al i{margin-right:4px}
+.pu .al:last-child:not(:first-child){margin-left:auto}
+.pu .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px}
+.pu .w3{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.pu .pg:not(.w3) .tk:last-child:nth-child(odd){grid-column:1/-1}
+.pu .tk{display:flex;gap:8px;align-items:flex-start;min-width:0;padding:5px 10px;border-radius:10px;color:var(--text-primary);background:var(--b,var(--surface-2));border:1px solid color-mix(in srgb,var(--c,var(--text-muted)) 55%,transparent)}
+.pu .tk.q{background:none;border:1px dashed var(--text-muted)}
+.pu .mk{flex:none;font-size:18px;line-height:18px;color:var(--c,var(--text-muted))}
+.pu .tk>div{flex:1;min-width:0}
+.pu .tn{font-size:13px;font-weight:500;line-height:18px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.pu .td{font-size:12px;line-height:16px;color:var(--text-secondary);overflow-wrap:anywhere}
+.pu .td i{margin-right:3px;font-size:13px;vertical-align:-1px}
+.pu .tv{flex:none;font-size:13px;font-weight:500;line-height:18px;white-space:nowrap;color:var(--c,var(--text-secondary))}`;
 mr.innerHTML=`<style>
 #mr{display:grid;gap:20px;font-size:13px;line-height:1.4}
 #mr *{box-sizing:border-box}
@@ -176,7 +221,7 @@ ${['da:success','sey:accent','zhdet:warning'].map(x=>{const[k,t]=x.split(':');re
 @container (max-width:380px){.pq{grid-template-columns:minmax(0,1fr)}.pq+.pq{margin-top:3px}}
 .fv{display:none;gap:20px}
 .mo .fv{display:grid}
-.mo .mc{display:none}${mn&&!M.puls?MS:''}${PH.length?PS:''}
+.mo .mc{display:none}${mn&&!M.puls?MS:''}${PH.length?PS:''}${M.puls?PZ:''}
 </style>`+(pl?pl+pk+(o?ot:''):mn?mc+(o?d('fv',F)+pk+ot:pk?d('fv',F)+pk+d('fv',ot):d('fv',F+ot))+d('fv',tg(!0)):F+pk+ot);
 const qy=()=>{const s=Q('.qs'),w=s?.clientWidth;if(w&&gm(w).slice(0,4)+''!=s.dataset.k)s.outerHTML=sk(w)},
 lay=()=>{qy();const box=Q('.pt');if(!box||!box.clientWidth)return;
