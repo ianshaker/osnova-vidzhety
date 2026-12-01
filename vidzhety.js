@@ -368,6 +368,40 @@ else if('bylo'in h||'stalo'in h)x=d('o-mb',mc('было',h.bylo)+ic('arrow-right
 else if(h.dolya!=null){const D=[].concat(h.dolya),[n,z]=D,w=z>0?Math.max(0,Math.min(100,n/z*100))||0:0,t=h.t?' · '+tx(h.t):'';x=d('o-dl',D.length==2?`<div class="o-dk"><i style="width:${w}%"></i></div><span><b class="o-nm">${e(n)} из ${e(z)}</b>${t}</span>`:`<span>${tx(D.join(' '))}${t}</span>`)}
 else x=d('o-er','схема «'+e(Object.keys(h)[0]??'')+'» не из списка');
 return d('o-mx',x)},
+RN=B=>{const ER=t=>d('o-er',e(t));try{
+const O=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},T=v=>typeof v=='string'||typeof v=='number'?String(v).trim():'',
+ce=(c,r)=>{c=O(c);const n=T(c.n),b=O(c.bar),a=nm(b.a),z=nm(b.b),q=O(c.dots),N=Math.round(nm(q.n)),k=Math.min(N,92),g=Math.round(N>92?nm(q.ok)/N*92:nm(q.ok))||0;
+return d('o-wce'+(['beda','warn','new','wait','ok'].includes(c.ton)?' o-wt-'+c.ton:'')+(r?' o-wr':''),d('o-wtq',`<b class="o-wn${/\d/.test(n)?'':' o-wnw'}">${e(n||'—')}</b>`+(T(c.src)?`<em class="o-wsc">${e(T(c.src))}</em>`:''))+(T(c.p)?d('o-wp',e(T(c.p))):'')
++(a>=0&&z>0?`<div class="o-wbr" title="${e(a)} из ${e(z)}"><i style="width:${Math.min(100,a/z*100).toFixed(1)}%"></i></div>`:'')+(k>0?`<div class="o-wdt" aria-hidden="true">`+Array.from({length:k},(_,i)=>`<i${i<g?' class="o-wy"':''}></i>`).join('')+'</div>':''))},
+st=(s,i)=>d('o-wsr',d('o-wsl',`<i>${i+1}</i>`+e(T(s.t)))+d('o-wbd',ce(s.now)+`<span class="o-wa">${ic('arrow-right')}</span>`+ce(s.next,1))),
+sl=(t,x)=>d('o-wsp'+(x?'':' o-wno'),`<i class="o-wck">${x?ic('check'):'?'}</i><b class="o-wsn">${t}</b><p>${x?e(x):'не доказано'}</p>`),
+rw=(h,t)=>T(t)?`<div><b>${h}</b> ${e(T(t))}</div>`:'',
+S=Ls(B.shema).filter(s=>s&&typeof s=='object'&&!Array.isArray(s)&&(s.now||s.next||s.t)).slice(0,3),P=O(B.pechati),Pd=O(B.podrobnee),V=B.proveril&&typeof B.proveril=='object'&&!Array.isArray(B.proveril)?B.proveril:{t:B.proveril},
+pb=T(B.problema),rs=T(B.reshenie),kn=T(B.knopka),vt=T(V.t),C=typeof B.cena=='object'&&B.cena&&!Array.isArray(B.cena)?B.cena:{v:B.cena},cv=T(C.v),
+nv=/^не\s+(провер|смотр)/i.test(vt),vr=nv?vt.includes(':')&&vt.slice(vt.indexOf(':')+1).trim()||vt:vt,
+M=Ls(B.menyayu).slice(0,4).map(v=>{const[g,c]=v&&v.constructor==Object?[v.gde,v.chto]:[].concat(v),a=T(g),b=T(c);return a&&b?`<b>${e(a)}</b> — ${e(b)}`:e(a||b)}).filter(Boolean),
+R=Ls(B.otbros).map(v=>{const[a,b]=v&&v.constructor==Object?[v.put,v.pochemu]:[].concat(v),x=T(a),y=T(b);return x||y?d('o-wrc',ic('x')+`<span>${x?`<s>${e(x)}</s>`:''}${x&&y?' — ':''}${e(y)}</span>`):''}).filter(Boolean).slice(0,2),
+k=[P.pr,P.nk,P.lu].filter(x=>T(x)).length,
+ss=(x,c)=>{const v=[].concat(x??[]),z=nm(v[0]);return z>0?`<i class="o-wx${c}" style="flex:${Math.min(z,1e6)}">${e(T(v[0]))} ${e(T(v[1]))}</i>`:''},
+sp=ss(O(V.strip).a,'a')+ss(O(V.strip).b,'b'),
+cz=Ls(V.chips).map(c=>{c=typeof c=='string'?{t:c}:O(c);return T(c.ok)?`<span class="o-wnc">${ic('check')}${e(T(c.ok))}</span>`:T(c.b)||T(c.t)?`<span class="o-wnc">${T(c.b)?`<b>${e(T(c.b))}</b>`:''}${e(T(c.t))}</span>`:''}).join(''),
+lu=Ls(Pd.luchshe).map(v=>{const[a,b]=v&&v.constructor==Object?[v.put,v.pochemu]:[].concat(v),x=T(a),y=T(b);return x||y?`<li>${ic('x')}<span>${x?`<b>${e(x)}</b>`:''}${x&&y?' — ':''}${e(y)}</span></li>`:''}).join(''),
+mo=rw('Чем грозит:',Pd.grozit)+rw('Решение полностью:',Pd.reshenie)+rw('Замеры:',Pd.zamery)+rw('Исхожу из:',Pd.ishozhu)+rw('Правильное:',Pd.pr)+rw('Не костыль:',Pd.nk)+(lu?`<div><b>Лучше других — почему хуже:</b><ul>${lu}</ul></div>`:'')+rw('Проверил:',Pd.proveril),
+pt=d('o-wpt'+(!vt||nv?' o-wnv':''),ic(!vt||nv?'alert-circle':'clipboard-check')+`<span>${!vt?'Не проверено — доводы на словах':nv?'<b>Не проверено:</b> '+e(vr):'<b>Проверил:</b> '+e(vt)}</span>`+(mo?`<em>подробнее${ic('chevron-down')}</em>`:'')),
+vz=pt+(sp?`<div class="o-wms"><div class="o-wmt">${sp}</div>${T(O(V.strip).sum)?`<b>= ${e(T(O(V.strip).sum))}</b>`:''}</div>`:'')+(cz?d('o-wcp',cz):'');
+return d('o-wc',(T(B.zadacha)?d('o-wk',`<b>Задача:</b> ${e(T(B.zadacha))}`):'')
++d('o-wd',d('o-wsq',d('o-wsh',d('o-wha',`<span class="o-wtg">${ic('alert-circle')}Проблема</span>`+d('o-whn',e(pb||'—')))+'<i></i>'+d('o-whb',`<span class="o-wtg">${ic('bulb')}Решение</span>`+d('o-whn',e(rs||'—'))))
++[!pb&&'нет problema — что не так, до 3 слов',!rs&&'нет reshenie — что делаем, до 3 слов',!S.length&&'нет shema — шаги «было → будет», от 1 до 3'].filter(Boolean).map(ER).join('')+S.map(st).join('')))
++d('o-wd',d('o-whh',`<span class="o-whl">${ic('pencil')}Что меняю</span>`+(cv?`<span class="o-wpr"><b>${e(cv)}</b>${T(C.s)?`<small>${e(T(C.s))}</small>`:''}</span>`:''))
++(cv?'':ER('нет cena — сколько это стоит: cena:{v, s}'))+(kn&&!M.length?ER('нет «Что меняю» — menyayu: где и что правишь'):'')
++(M.length?d('o-wch',M.map(h=>`<span class="o-wcc">${ic('pencil')}<span>${h}</span></span>`).join('')):'')+(T(B.risk)?`<div class="o-wrk">${ic('alert-triangle')}<span>${e(T(B.risk))}</span></div>`:''))
++d('o-wd',d('o-wh2',`<h3 class="o-wh3">Почему не костыль</h3><span class="o-wcn${k<3?' o-wcw':''}">${ic('shield-check')}${k} из 3 доказано</span>`)
++d('o-wsg',sl('Правильное',T(P.pr))+sl('Не костыль',T(P.nk))+sl('Лучше других',T(P.lu)))
++(R.length?d('o-wrj',d('o-wrl',ic('x')+'отбросил '+R.length)+d('o-wrcs',R.join(''))):'')
++(mo?`<details class="o-wpv"><summary class="o-wsm">${vz}</summary><div class="o-wmb">${mo}</div></details>`:d('o-wpv',d('o-wsm',vz))))
++(T(B.otTebya)?d('o-wot',ic('user')+`<span><b>от тебя:</b> ${e(T(B.otTebya))}</span>`):'')
++d('o-wct',(kn?bt(kn,T(B.prompt),'o-wb'):B.knopka&&typeof B.knopka!='string'&&typeof B.knopka!='number'?ER('кнопка — строкой: knopka:\'Да, …\''):'')+d('o-wnt',ic('pencil')+'<span>Не так — напиши словами, что поменять</span>'))
++(T(B.predlagayu)?d('o-wpf',ic('bulb')+`<span><b>Ты не просил — предлагаю:</b> ${e(T(B.predlagayu))}</span>`):''))}catch(x){return ER('Проблема → Решение не нарисовалось: '+(x?.message??x))}},
 BL={
 chisla:B=>{const E=B.e||[];return`<div class="o-cs" style="--c:${cl(E.length)};--r:2">`+E.map(([t,a,b,h])=>{const p=nm(a),q=nm(b);
 return d('o-k',d('o-cp',e(t))+d('o-v o-'+(h==null||p==q||isNaN(p+q)?'bl':(q>p)==!!h?'gr':'rd'),`<span>${e(a)}</span>${ic('arrow-right')}<b>${e(b)}</b>`))}).join('')+'</div>'},
@@ -381,7 +415,7 @@ return`<div class="o-cs" style="--c:${cl(V.length)};--r:${1+h('d')+h('plus')+h('
 shagi:B=>{const S=(B.e||[]).map(s=>[].concat(s)),h=S.some(s=>s[1]),c=cl(S.length);
 return`<div class="o-cs o-sh" style="--c:${c};--r:${2+h}">`+S.map(([t,p,m],i)=>d('o-k'+(i%c?'':' o-f'),(i?ic('arrow-right','o-ar'):'')+d('o-st',`<b class="o-c">${i+1}</b>`+(MD[m]?`<b class="o-md o-${MD[m][1]}" title="${MD[m][0]}">${MD[m][0][0]}</b>`:''))+d('o-t',e(t))+(h?d('',e(p)):''))).join('')+'</div>'},
 stroka:B=>ln(B.i||'info-circle',B.t,tn(B.ton)),
-reshenie:B=>{const L=Ls(B.luchshe).slice(0,2),
+reshenie:B=>(B.shema||B.pechati)?RN(B):(()=>{const L=Ls(B.luchshe).slice(0,2),
 hd=(i,t,c)=>d('o-ph '+c,`<b class="o-pi">${ic(i)}</b><span>${t}</span>`),
 lb=(i,t,x,c)=>x?d('o-ln '+c,ic(i)+`<span><b class="o-nm">${t}</b> ${tx(x)}</span>`):'',
 pr=B.pravilno?d('o-sx',tx(B.pravilno)):'',nk=B.ne_kostyl?d('o-sx',tx(B.ne_kostyl)):'',
@@ -399,7 +433,7 @@ return d('o-rs',d('o-pl',hd('alert-circle','Проблема','o-hp')+(B.problem
 +d('o-sg',st('Правильное','лечит причину, а не прячет',pr)+st('Не костыль','без обходов, выдержит рост',nk)+st('Лучше других','сравнил с другими путями',lu))
 +(nv?d('o-ln o-pv o-pv-n',ic('alert-circle')+`<span>Не проверено: ${tx(nv)}</span>`):B.proveril?lb('clipboard-check','Проверил:',B.proveril,'o-pv'):d('o-ln o-pv o-pv-n',ic('alert-circle')+'<span>Не проверено — доводы на словах</span>')))
 +lb('info-circle','Исхожу из:',B.ishozhu,'o-cn')+lb('coin','Цена:',B.cena,'o-cn')
-+d('o-ac',(B.knopka?bt(B.knopka,B.prompt):'')+d('o-ln o-nt',ic('pencil')+'<span>Не так — напиши словами, что поменять: пришлю новое решение</span>'))))}
++d('o-ac',(B.knopka?bt(B.knopka,B.prompt):'')+d('o-ln o-nt',ic('pencil')+'<span>Не так — напиши словами, что поменять: пришлю новое решение</span>'))))})()
 },
 bk=B=>{const k=B.b||B.tip||Object.keys(BL).find(x=>B[x]),X={...B,b:k,e:Ls(B.b?B.e:B.e||B[k]||B.strok||B.punkty||B.stroki)};
 return d('o-bk',(X.n?d('o-n',e(X.n)):'')+(BL[X.b]?BL[X.b](X):d('o-er','блок «'+e(X.b)+'» не из списка')))},
@@ -511,11 +545,126 @@ ot.innerHTML=`<style>
 .o-nt{--c:var(--text-secondary);flex:1 1 220px;font-size:12px;line-height:16px}
 .o-me{display:grid;gap:7px}
 .o-mi{--c:var(--text-accent);font-size:12.5px;line-height:17px}
+.o-wc{display:grid;gap:7px;min-width:0}
+.o-wk{margin-top:-2px;color:var(--text-secondary)}
+.o-wk b{font-weight:600;color:var(--text-primary)}
+.o-wd{min-width:0;padding:12px;border-radius:14px;background:var(--surface-2);box-shadow:0 0 0 1px color-mix(in srgb,var(--border-strong) 55%,transparent),0 1px 3px color-mix(in srgb,var(--text-primary) 6%,transparent)}
+.o-wsq{display:grid;gap:7px}
+.o-wsh{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:end}
+.o-wsh>div{display:grid;gap:1px;padding:0 4px;min-width:0}
+.o-wtg{display:inline-flex;gap:4px;align-items:center;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.o-wha .o-wtg{color:var(--text-danger)}
+.o-whb .o-wtg{color:var(--text-accent)}
+.o-whn{font-size:14px;line-height:18px;font-weight:650;letter-spacing:-.005em}
+.o-wsr{display:grid;gap:3px}
+.o-wsl{display:flex;gap:6px;align-items:center;padding-left:2px;font-size:11.5px;line-height:15px;font-weight:600;color:var(--text-secondary)}
+.o-wsl i{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;line-height:1;font-weight:700;background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text-secondary)}
+.o-wbd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--border-strong) 70%,transparent)}
+.o-wce{position:relative;min-width:0;display:grid;gap:2px;align-content:center;padding:8px 17px 9px 10px;--c:var(--text-secondary)}
+.o-wce.o-wr{padding:8px 10px 9px 17px}
+.o-wt-beda{--c:var(--text-danger);background:var(--bg-danger)}
+.o-wt-warn,.o-wt-wait{--c:var(--text-warning);background:var(--bg-warning)}
+.o-wt-new,.o-wt-ok{--c:var(--text-success);background:var(--bg-success)}
+.o-wt-wait::after{content:"";position:absolute;inset:3px;border:1.5px dashed var(--c);border-radius:9px;pointer-events:none}
+.o-wtq{position:relative;min-width:0}
+.o-wn{display:block;font-size:clamp(19px,6cqi,30px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--c);font-variant-numeric:tabular-nums;min-width:0}
+.o-wnw{font-size:clamp(15px,4.3cqi,21px);line-height:1.15;font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere}
+.o-wsc{position:absolute;top:-3px;right:-8px;padding:1px 5px;border-radius:4px;font-size:10px;line-height:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:var(--text-secondary);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.o-wp{font-size:11.5px;line-height:15px;color:var(--text-secondary)}
+.o-wa{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--surface-2);box-shadow:0 0 0 1.5px var(--border-strong);color:var(--text-secondary)}
+.o-wbr{height:6px;margin-top:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--text-secondary) 25%,transparent)}
+.o-wbr i{display:block;height:100%;background:var(--text-danger)}
+.o-wdt{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:1.5px;margin-top:4px}
+.o-wdt i{aspect-ratio:1;border-radius:1.5px;background:var(--text-danger)}
+.o-wdt i.o-wy{background:var(--text-success)}
+.o-wmb{display:grid;gap:8px;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-1);font-size:12.5px;line-height:17px;color:var(--text-secondary)}
+.o-wmb b{font-weight:600;color:var(--text-primary)}
+.o-wmb ul{margin:3px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+.o-wmb li{display:flex;gap:6px}
+.o-wmb li i{flex:none;margin-top:2px;color:var(--text-danger)}
+.o-wmb li span{flex:1;min-width:0}
+.o-whh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:13px;line-height:18px;font-weight:600}
+.o-whl{display:flex;gap:6px;align-items:center;min-width:0}
+.o-whl i{color:var(--text-accent);font-size:15px}
+.o-wpr{flex:0 1 auto;display:flex;gap:6px;align-items:baseline;max-width:100%;padding:3px 12px;border-radius:10px;background:var(--bg-accent);color:var(--text-accent)}
+.o-wpr b{min-width:0;font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.o-wpr small{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;font-size:10px;line-height:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary)}
+.o-wd>.o-er{margin-bottom:7px}
+.o-wch{display:flex;flex-wrap:wrap;gap:6px}
+.o-wcc{display:inline-flex;gap:6px;align-items:flex-start;max-width:100%;padding:4px 10px 4px 8px;border-radius:10px;background:var(--surface-1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--border-strong) 45%,transparent);font-size:12.5px;line-height:17px;color:var(--text-secondary)}
+.o-wcc i{flex:none;margin-top:2px;font-size:13px;color:var(--text-accent)}
+.o-wcc>span{min-width:0}
+.o-wcc b{font-weight:650;color:var(--text-primary)}
+.o-wrk{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12.5px;line-height:17px;font-weight:500;color:var(--text-warning)}
+.o-wrk i{flex:none;margin-top:1.5px;font-size:15px}
+.o-wrk span{flex:1;min-width:0}
+.o-wh2{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:9px}
+.o-wh3{margin:0;font-size:15px;line-height:20px;font-weight:650;color:var(--text-primary)}
+.o-wcn{flex:none;display:inline-flex;gap:5px;align-items:center;padding:3px 12px 3px 8px;border-radius:999px;background:var(--fill-accent);color:var(--on-accent);font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
+.o-wcn i{font-size:16px}
+.o-wcw{background:var(--bg-warning);color:var(--text-warning)}
+.o-wsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.o-wsp{display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-areas:"ok nm" "fm fm";gap:6px 8px;align-content:start;align-items:center;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--bg-accent) 55%,transparent);box-shadow:inset 0 0 0 1px var(--border-accent)}
+.o-wck{grid-area:ok;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--fill-accent);color:var(--on-accent)}
+.o-wsn{grid-area:nm;font-size:14px;line-height:18px;font-weight:700;color:var(--text-primary)}
+.o-wsp p{grid-area:fm;margin:0;font-size:13px;line-height:17px;font-weight:450;color:var(--text-primary)}
+.o-wno{background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.o-wno .o-wck{background:none;box-shadow:inset 0 0 0 1.5px var(--border-strong);color:var(--text-muted)}
+.o-wno p{color:var(--text-warning)}
+.o-wrj{display:grid;gap:5px;margin-top:8px}
+.o-wrl{display:flex;gap:5px;align-items:center;font-size:12px;line-height:16px;font-weight:700;color:var(--text-danger)}
+.o-wrcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.o-wrc{display:flex;gap:6px;align-items:flex-start;min-width:0;padding:5px 9px;border-radius:9px;border:1px dashed color-mix(in srgb,var(--text-danger) 45%,transparent);background:color-mix(in srgb,var(--bg-danger) 45%,transparent);font-size:12.5px;line-height:16px;color:var(--text-secondary)}
+.o-wrc:only-child{grid-column:1/-1}
+.o-wrc i{flex:none;margin-top:1.5px;color:var(--text-danger)}
+.o-wrc span{flex:1;min-width:0}
+.o-wrc s{font-weight:600;color:var(--text-primary);text-decoration-color:var(--text-danger);text-decoration-thickness:1px}
+.o-wpv{margin-top:10px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--border-strong) 40%,transparent)}
+.o-wsm{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+summary.o-wsm{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+summary.o-wsm::-webkit-details-marker{display:none}
+.o-wpt{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:17px;color:var(--text-secondary)}
+.o-wpt>i{flex:none;margin-top:1.5px;font-size:14px;color:var(--text-success)}
+.o-wpt b{font-weight:650;color:var(--text-primary)}
+.o-wpt>span{flex:1;min-width:0}
+.o-wpt em{flex:none;display:inline-flex;gap:2px;align-items:center;font-style:normal;font-size:12px;color:var(--text-accent)}
+.o-wpt em i{font-size:13px;transition:transform .15s}
+.o-wpv[open] .o-wpt em i{transform:rotate(180deg)}
+.o-wnv,.o-wnv>i,.o-wnv b{color:var(--text-warning)}
+.o-wms{display:flex;gap:8px;align-items:center}
+.o-wmt{flex:1;display:flex;height:20px;min-width:0;border-radius:6px;overflow:hidden}
+.o-wmt i{display:flex;align-items:center;padding:0 6px;font-style:normal;font-size:10.5px;line-height:1;font-weight:600;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.o-wxa{background:var(--fill-accent);color:var(--on-accent)}
+.o-wxb{background:color-mix(in srgb,var(--border-strong) 60%,var(--surface-2));color:var(--text-primary);border-left:2px solid var(--surface-2)}
+.o-wms b{flex:none;font-size:13px;line-height:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-primary)}
+.o-wcp{display:flex;flex-wrap:wrap;gap:6px}
+.o-wnc{display:inline-flex;gap:4px;align-items:center;padding:2px 9px;border-radius:8px;background:var(--surface-1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--border-strong) 40%,transparent);font-size:12px;line-height:18px;color:var(--text-secondary)}
+.o-wnc b{font-size:14px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.o-wnc i{font-size:12px;color:var(--text-success)}
+.o-wot{display:flex;gap:7px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:var(--bg-warning);color:var(--text-primary);font-size:13px;line-height:17px}
+.o-wot i{flex:none;margin-top:1px;font-size:15px;color:var(--text-warning)}
+.o-wot span{flex:1;min-width:0}
+.o-wot b{font-weight:700;color:var(--text-warning)}
+.o-wct{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.o-wct .o-bw{align-self:auto}
+.o-wct .o-b{min-height:44px;padding:6px 22px;border-radius:22px;font-size:15px;font-weight:650}
+.o-wct .o-b:focus-visible,summary.o-wsm:focus-visible{outline:2px solid var(--text-accent);outline-offset:2px}
+.o-wnt{display:flex;gap:6px;align-items:center;font-size:12px;line-height:16px;color:var(--text-secondary)}
+.o-wnt i{flex:none;font-size:13px}
+.o-wpf{display:flex;gap:7px;align-items:flex-start;padding:7px 10px;border-radius:10px;border:1px dashed var(--border-accent);font-size:12.5px;line-height:17px;color:var(--text-secondary)}
+.o-wpf i{flex:none;margin-top:1px;font-size:15px;color:var(--text-accent)}
+.o-wpf span{flex:1;min-width:0}
+.o-wpf b{font-weight:650;color:var(--text-accent)}
+@media (prefers-reduced-motion:reduce){.o-wpt em i{transition:none}}
 ${['gr:success','rd:danger','yl:warning','bl:accent'].map(x=>{const[k,t]=x.split(':');return`.o-${k}{--c:var(--text-${t});--b:var(--bg-${t})}`}).join('\n')}
 @container (max-width:460px){.o-z{font-size:18px}.o-mb{grid-template-columns:minmax(0,1fr)}.o-mb>.o-pa{transform:rotate(90deg);justify-self:center}.o-bs{grid-template-columns:1fr}.o-bs>.o-ar{transform:rotate(90deg);justify-self:center}}
 @container (max-width:559px){.o-cs{grid-template-columns:minmax(0,1fr)}.o-sh{row-gap:28px}.o-k>.o-ar{left:calc(50% - 14px);top:-30px;transform:rotate(90deg)}.o-f>.o-ar{display:grid}}
 @container (max-width:520px){.o-sg{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:460px){.o-ac{flex-direction:column;align-items:flex-start}.o-ac>.o-bw{align-self:flex-start}.o-nt{flex:none}}
+@container (max-width:440px){.o-wd{padding:9px 10px}.o-wce{padding:7px 16px 8px 9px}.o-wce.o-wr{padding:7px 9px 8px 16px}.o-wct .o-bw,.o-wct .o-b{width:100%;justify-content:center}.o-wrcs{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:419px){.o-wsg{grid-template-columns:minmax(0,1fr);gap:6px}.o-wsp{grid-template-columns:18px 92px minmax(0,1fr);grid-template-areas:"ok nm fm";gap:6px;align-items:start;padding:5px 8px}.o-wck{width:18px;height:18px}.o-wsn{font-size:12.5px;line-height:18px;white-space:nowrap}.o-wsp p{font-size:13px}}
+@container (max-width:300px){.o-wsp{grid-template-columns:20px minmax(0,1fr);grid-template-areas:"ok nm" "fm fm"}.o-wn{font-size:17px}.o-wnw{font-size:14px}.o-wp{font-size:11.5px;line-height:14px}}
+@container (max-width:339px){.o-wtq{display:flex;flex-direction:column;align-items:flex-start}.o-wsc{position:static;order:-1;margin-bottom:2px}}
 </style>`+(D.zag?d('o-z',(Z?`<span class="o-zn o-${Z[0]}">${ic(Z[1])}</span>`:'')+`<span>${e(D.zag)}</span>`):'')+Ls(D.bloki).filter(Boolean).map(bk).join('');
 ot.role='region';ot.lang='ru';ot.ariaLabel=D.zag||'Ответ';
 ot.onclick=async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;
