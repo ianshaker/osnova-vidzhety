@@ -442,9 +442,10 @@ Pc=Ls(B.pochemu).map(YO),WQ=['Лечит причину?','Не костыль?'
 Bd=Ls(B.budet).map(v=>{const o=typeof v=='string'?{ok:v}:YO(v),bl=Y(o.bylo),st=Y(o.stalo),ok=Y(o.ok);
 return ok?`<span class="o-nv-ch">${ic('check')}<span>${ty(ok)}</span></span>`:bl||st?`<span class="o-nv-ch o-nv-cb">${Y(o.t)?`<span class="o-nv-ct">${ty(o.t)}</span> `:''}<b>${bl?`<span class="o-nv-c1">${e(bl)}</span>`:''}${bl&&st?'<span class="o-nv-c2">→</span>':''}${st?`<span class="o-nv-c3">${e(st)}</span>`:''}</b></span>`:''}).filter(Boolean).slice(0,4),
 hd=d('o-nv-h o-'+kz[0],(vt?d('o-nv-k',`<span class="o-nv-v"><i class="o-nv-c">${ic(kz[1])}</i>${ty(vt)}</span>`+(vp?`<span class="o-nv-u"><span class="o-nv-d">—&nbsp;</span>${ty(vp)}</span>`:'')):ER('нет verdikt.t — вердикт, до 4 слов: verdikt:{ton, t, p}'))+(K?'':ER('verdikt.ton — da, net, sporno или vopros'))+(Y(B.vopros)?`<p class="o-nv-a"><b>Ты спросил:</b> ${ty(B.vopros)}</p>`:'')),
-pb=d('o-nv-s o-nv-p',`<span class="o-nv-t">${ic('alert-circle')}Проблема</span>`+(Y(B.problema)?`<p class="o-nv-n">${ty(B.problema)}</p>`:ER('нет problema — что не так, одной строкой до 12 слов'))
-+(Fk.length?d('o-nv-x',Fk.map(f=>d('o-nv-f',`<b class="o-nv-g${Y(f.n).length>3?' o-nv-gs':''}">${e(Y(f.n))}</b>`+d('o-nv-q',`<span class="o-nv-l">${ty(f.t)}</span>`+(Y(f.p)?`<span class="o-nv-r">${ty(f.p)}</span>`:'')))).join('')):'')
-+(Fa.length>Fk.length?ER('fakty — у каждого n (число) и t (что это)'):'')+(Y(B.src)?d('o-nv-z',ic('message-circle')+`<span>${ty(B.src)}</span>`):'')),
+pb=d('o-nv-s o-nv-p',`<span class="o-nv-t">${ic('alert-circle')}Проблема${Y(B.src)?` <span class="o-nv-tz">${ty(B.src)}</span>`:''}</span>`+(Y(B.problema)?`<p class="o-nv-n">${ty(B.problema)}</p>`:ER('нет problema — что не так, одной строкой до 12 слов'))
++(Fk.length?d('o-nv-x',Fk.map(f=>{const n=Y(f.n),m=n.match(/^([0-9][0-9.,%+]*(?:\s[0-9]{3})*)\s+([\p{L}₽$€].*)$/u);
+return d('o-nv-f',`<b class="o-nv-g">${m?`<span class="o-nv-gv">${e(m[1])}</span> <span class="o-nv-gu">${e(m[2])}</span>`:e(n)}</b>`+d('o-nv-q',`<span class="o-nv-l">${ty(f.t)}</span>`+(Y(f.p)?`<span class="o-nv-r">${ty(f.p)}</span>`:'')))}).join('')):'')
++(Fa.length>Fk.length?ER('fakty — у каждого n (число) и t (что это)'):'')),
 dm='delaem — у каждого пункта kto («Ты» или «Я») и t',
 sl=d('o-nv-s o-nv-b',`<span class="o-nv-t">${ic('bulb')}Лучшее решение — предлагаю</span>`+(Y(B.sut)?`<h2 class="o-nv-e">${ak(B.sut)}</h2>`:ER('нет sut — суть решения до 14 слов, главное — в **двух звёздочках**'))
 +'<h3 class="o-nv-j">Что делаем</h3>'+(Dk.length?d('o-nv-dl',Dk.map(v=>{const pt=Ls(v.put).map(Y).filter(Boolean).slice(0,6),pp=Y(v.p);
@@ -660,17 +661,18 @@ ot.innerHTML=`<style>
 .o-nv-p{background:color-mix(in srgb,var(--bg-danger) 72%,var(--surface-2));border-color:color-mix(in srgb,var(--text-danger) 38%,transparent)}
 .o-nv-p .o-nv-t{color:var(--text-danger)}
 .o-nv-n{margin:5px 0 12px;font-size:16px;line-height:22px;font-weight:650;letter-spacing:-.005em;text-wrap:balance}
-.o-nv-x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.o-nv-x>:last-child:nth-child(odd){grid-column:1/-1}
-.o-nv-f{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid color-mix(in srgb,var(--text-danger) 38%,transparent)}
-.o-nv-g{align-self:center;min-width:2ch;font-size:40px;line-height:1;font-weight:750;letter-spacing:-.03em;color:var(--text-danger);font-variant-numeric:tabular-nums}
-.o-nv-gs{font-size:28px;letter-spacing:-.02em}
+.o-nv-p>.o-nv-t{flex-wrap:wrap;row-gap:3px}
+.o-nv-tz{margin-left:auto;padding-left:12px;font-size:12px;line-height:16px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+.o-nv-x{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:16px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-danger) 30%,transparent)}
+.o-nv-f{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:subgrid;align-items:center;padding:10px 16px}
+@supports not (grid-template-columns:subgrid){.o-nv-f{grid-template-columns:minmax(3.4em,max-content) minmax(0,1fr);column-gap:16px}}
+.o-nv-f+.o-nv-f{border-top:1px solid color-mix(in srgb,var(--text-danger) 14%,transparent)}
+.o-nv-g{align-self:center;display:grid;justify-items:center;row-gap:1px;min-width:2ch;font-size:22px;line-height:24px;font-weight:750;letter-spacing:-.02em;text-align:center;color:var(--text-danger);font-variant-numeric:tabular-nums}
+.o-nv-gv,.o-nv-gu{white-space:nowrap}
+.o-nv-gu{font-size:12px;line-height:14px;font-weight:600;letter-spacing:0;color:color-mix(in srgb,var(--text-danger) 78%,var(--text-secondary))}
 .o-nv-q{min-width:0;display:grid;gap:2px;align-self:center}
-.o-nv-l{font-size:14px;line-height:19px;font-weight:600}
-.o-nv-r{font-size:12.5px;line-height:17px;color:var(--text-secondary)}
-.o-nv-z{display:flex;gap:6px;align-items:flex-start;margin:10px 2px 0;font-size:12px;line-height:16px;color:var(--text-secondary)}
-.o-nv-z i{margin-top:1px;font-size:14px;color:var(--text-danger)}
-.o-nv-z>span{text-wrap:balance}
+.o-nv-l{font-size:14px;line-height:20px;font-weight:500;text-wrap:pretty}
+.o-nv-r{font-size:12.5px;line-height:17px;color:var(--text-secondary);text-wrap:pretty}
 .o-nv-b{padding:13px;background:color-mix(in srgb,var(--bg-success) 78%,var(--surface-2));border:2px solid color-mix(in srgb,var(--text-success) 60%,transparent);box-shadow:0 2px 8px color-mix(in srgb,var(--text-success) 14%,transparent)}
 .o-nv-b .o-nv-t{color:var(--text-success)}
 .o-nv-e{margin:7px 0 14px;font-size:clamp(21px,5.6cqi,28px);line-height:1.2;font-weight:750;letter-spacing:-.018em;text-wrap:balance}
@@ -758,11 +760,11 @@ ot.innerHTML=`<style>
 @container (max-width:519px){.o-nv-sa{display:block}}
 @container (max-width:279px){.o-nv-tl .o-nv-w{white-space:normal}}
 @container (min-width:580px){.o-nv-k2{grid-template-columns:minmax(0,1fr) auto}.o-nv-sgm{padding-left:0}}
-@container (max-width:559px){.o-nv-x{grid-template-columns:minmax(0,1fr);gap:8px}.o-nv-u{flex-basis:100%}.o-nv-d{display:none}}
-@container (max-width:439px){.o-nv-e{font-size:clamp(19px,5.4cqi,21px)}.o-nv-o{padding:10px;gap:9px}.o-nv-s{padding:12px}.o-nv-b,.o-nv-b2{padding:11px}.o-nv-f{padding:9px 12px;column-gap:12px}.o-nv-g{font-size:36px}.o-nv-gs{font-size:26px}.o-nv-y{padding:10px 11px}.o-nv-tl{padding:11px}.o-nv-cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.o-nv-ch{padding:6px 8px;gap:5px;justify-content:center;font-size:13px}.o-nv-ch b{font-size:15.5px;gap:4px}.o-nv-ch:last-child:nth-child(odd){grid-column:1/-1;justify-content:flex-start;padding:6px 12px}.o-nv-n{font-size:15.5px}.o-nv-ph{display:grid;gap:3px}.o-nv-st{display:flex;gap:6px;align-items:baseline}.o-nv-st i{flex:none;margin:0}.o-nv-sx{min-width:0;white-space:normal;text-wrap:balance}}
+@container (max-width:559px){.o-nv-u{flex-basis:100%}.o-nv-d{display:none}}
+@container (max-width:439px){.o-nv-e{font-size:clamp(19px,5.4cqi,21px)}.o-nv-o{padding:10px;gap:9px}.o-nv-s{padding:12px}.o-nv-b,.o-nv-b2{padding:11px}.o-nv-x{column-gap:12px}.o-nv-f{padding:9px 12px}.o-nv-tz{flex-basis:100%;margin-left:0;padding-left:0}.o-nv-y{padding:10px 11px}.o-nv-tl{padding:11px}.o-nv-cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.o-nv-ch{padding:6px 8px;gap:5px;justify-content:center;font-size:13px}.o-nv-ch b{font-size:15.5px;gap:4px}.o-nv-ch:last-child:nth-child(odd){grid-column:1/-1;justify-content:flex-start;padding:6px 12px}.o-nv-n{font-size:15.5px}.o-nv-ph{display:grid;gap:3px}.o-nv-st{display:flex;gap:6px;align-items:baseline}.o-nv-st i{flex:none;margin:0}.o-nv-sx{min-width:0;white-space:normal;text-wrap:balance}}
 @container (max-width:439px){.o-nv-cw{grid-template-columns:minmax(0,1fr)}.o-nv-cw .o-nv-ch{justify-content:flex-start;padding:6px 11px}}
 @container (max-width:339px){.o-nv-cs{grid-template-columns:minmax(0,1fr)}.o-nv-ch,.o-nv-ch:last-child:nth-child(odd){justify-content:flex-start;padding:6px 11px;font-size:13.5px}.o-nv-ch b{font-size:16px;gap:5px}}
-@container (max-width:299px){.o-nv-t{font-size:10.5px;letter-spacing:.04em}.o-nv-h{--vf:21px}.o-nv-g{font-size:32px}.o-nv-gs{font-size:24px}.o-nv-e{font-size:19px}}
+@container (max-width:299px){.o-nv-t{font-size:10.5px;letter-spacing:.04em}.o-nv-h{--vf:21px}.o-nv-g{font-size:20px;line-height:22px}.o-nv-e{font-size:19px}}
 .o-wc{display:grid;gap:7px;min-width:0}
 .o-wk{margin-top:-2px;color:var(--text-secondary)}
 .o-wk b{font-weight:600;color:var(--text-primary)}
