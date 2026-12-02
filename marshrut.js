@@ -222,13 +222,13 @@ mr.innerHTML=`<style>
 .pn button,.tg{cursor:pointer;height:20px;padding:0 8px;line-height:1;font-size:11px;border-radius:10px}
 .w{display:flex;align-items:start;gap:10px}
 .w .c{margin-top:9px;flex:none}
-.cd{flex:1;min-width:0;display:grid;gap:9px;padding:12px 14px;border:2px solid var(--border-accent);border-radius:12px;background:var(--surface-2)}
+.cd{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:12px 14px;border:2px solid var(--border-accent);border-radius:12px;background:var(--surface-2)}
 .tp{display:flex;gap:10px}
 .tt{flex:1;font-size:16px;font-weight:500;line-height:1.3;color:var(--text-accent)}
 .tt small{display:block;font-weight:400}
 .pn{display:flex;flex-wrap:wrap;justify-content:end;gap:4px;max-width:60%}
 .pn button{min-width:28px;height:28px;border-radius:14px;font-size:12px}
-.sb{display:grid;gap:7px}
+.sb{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
 .l{display:flex;gap:6px;align-items:start;padding:6px 8px;border-radius:8px;background:var(--surface-1)}
 .l>i{font-size:15px;margin-top:1px}
 .l>span{flex:1;min-width:0}
@@ -248,6 +248,7 @@ mr.innerHTML=`<style>
 .fr,.km,.er{padding:10px 12px;border-radius:var(--radius);overflow-wrap:anywhere;background:var(--surface-1);border:.5px solid var(--border-strong)}
 .km{font:13px/1.45 var(--font-mono)}
 .rn{width:100%;min-height:56px}
+.rn:focus-visible{outline-offset:-2px}
 .er{background:var(--bg-danger);color:var(--text-danger);border:0;font-weight:500}
 ${['da:success','sey:accent','zhdet:warning'].map(x=>{const[k,t]=x.split(':');return`.${k}{--c:var(--text-${t});--b:var(--bg-${t});--r:var(--border-${t});--d:solid}`}).join('\n')}
 .no{--c:var(--text-danger);--b:var(--bg-danger);color:var(--c)}
@@ -260,6 +261,7 @@ ${['da:success','sey:accent','zhdet:warning'].map(x=>{const[k,t]=x.split(':');re
 .mt{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500}
 .tg{display:inline-flex;align-items:center;gap:4px;flex:none;height:28px;margin-left:auto;padding:0 8px 0 12px;font-size:12px;border:.5px solid var(--border-accent);border-radius:14px;white-space:nowrap;background:var(--bg-accent);color:var(--text-accent)}
 .tg i{margin:0;font-size:14px}
+.tg:focus-visible{outline-offset:-2px}
 .bx{align-items:center}
 .bx i{margin:0}
 .sg .tg{margin-left:8px}
