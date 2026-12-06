@@ -53,8 +53,9 @@ d('sb',ln('flag',vs.it)+(x?(x.opus?row(['opus','opus',x.opus]):'')+(x.lyudi||[])
 nd=(v,i)=>{const c=`<b class="c ${v==vs?'sey':''}">${ic({da:'check',sey:'circle-dot',zhdet:'hand-stop'}[v.s]||(i==V.length-1?'flag':''))}</b>`;
 return v==vs?d('u w',c+d('cd',card())):d('u '+(v.s||''),c+d('pl',d('h',(v.po?PI:'')+e(v.n))+d('x',e(v.it)+(v.po?v.pr?d('pr da',ic('circle-check')+`<span title="${e(v.pr)}">проверено: ${e(v.pr)}</span>`):v.s=='da'?d('pr zhdet',ic('clipboard-list')+'<span>в проверку</span>'):'':''))))},
 dl=ln('arrow-right',M.dalshe),C=tk(o.zapustit),P=tk(o.kopirovat),KD=o.kuda||o.kopirovat?.kuda,KB=Ls(o.knopki||o.knopka),SM=String(o.smotri??'').trim(),NC=/^нечего/i.test(SM),
+OG=(v=>{if(!o||!v)return'';if(typeof v=='string')v=/^\s*(ты\s+не\s+просил|предлагаю)(?![а-яё])/i.test(v)?{predlagayu:v}:{slova:v};const w=typeof v=='object'&&!v.map?v:{},s=String(w.slova??'').trim().replace(/^[«"“„]+|[»"”“]+$/g,'').trim(),t=String(w.predlagayu??'').trim(),p=t.replace(/^\s*(ты\s+не\s+просил(?![а-яё])[\s,.:;—–-]*)?(предлагаю(?![а-яё]))?[\s,.:;—–-]*/i,'')||t,n=x=>x.split(/\s+/).filter(y=>/[\p{L}\p{N}]/u.test(y)).length;return s&&p||!s&&!p?d('er','otkuda — нужно одно: slova (слова Яна, с которых началось) или predlagayu (что нашёл сам)'):s?n(s)>16?d('er','otkuda.slova — '+n(s)+' слов, до 16: оставь слова Яна, с которых началось'):ln('quote','твои слова: «'+s+'»','og'):n(p)>12?d('er','otkuda.predlagayu — '+n(p)+' слов, до 12: что нашёл сам, коротко'):ln('bulb','ты не просил — предлагаю: '+p,'og')})(o.otkuda),
 sw=SM?d('ln sw'+(NC?' nc':''),ic('eye')+`<span>${NC?e(SM.replace(/^нечего(\s+смотреть)?/i,'смотреть нечего')):`<b>Смотри:</b> ${e(SM)}`}</span>`):KB.length?d('er','не сказано, что смотреть: где на странице и было → стало (поле smotri)'):'',
-ot=o?d('ot',ln('user','от тебя')+sw+d('ch',e(o.chto||o.tekst||o.vopros))+(C?d('kop',d('km',e(C))+bt('run','player-play','Запустить','запускай: '+C)):'')+
+ot=o?d('ot',ln('user','от тебя')+sw+d('ch',e(o.chto||o.tekst||o.vopros))+OG+(C?d('kop',d('km',e(C))+bt('run','player-play','Запустить','запускай: '+C)):'')+
 (P?/^\s*(\.?\/|~\/|(sh|bash|zsh|npm|npx|node|python3?|git|gh|cd|brew|curl|make|open|cp|mv|rm)\s)/.test(P)?d('er','Это команда: её кладут в zapustit, не в kopirovat'):d('kop',d('fr',e(P))+bt('kop','corner-down-left','В поле ввода',P)+ln('arrow-right',KD&&(/этот чат/i.test(KD)?'встанет в поле ввода — отправь Enter':'встанет в поле ввода; '+KD+' — здесь ⌘A ⌘X, там ⌘V'))):'')+KB.map(k=>tk(k)?bt('kn','',tk(k),k.prompt||!KB[1]&&o.prompt||tk(k)):d('er','knopka без надписи')).join('')+dl):d('ot da',d('ch',ic('circle-check')+' От тебя ничего')+dl);
 const PY=M.priyomka,PV=[['rabotaet','Работает'],['nravitsya','Нравится'],['novyj','Глазами нового'],['luchshe','Лучше, чем просили'],['slaboe','Слабое место'],['kostyl','Не костыль'],['vezde','Везде'],['ne_proveril','Не проверял']].map(([k,t])=>[k,t,String(PY?.[k]??'').trim()]),PM=PV.filter(x=>x[0]!='ne_proveril'&&!x[2]).map(x=>x[1]).join(', '),
 pk=PY?d('pk',ln('clipboard-check','Моя приёмка')+PV.filter(x=>x[2]).map(([k,t,v])=>d('pq'+(k=='slaboe'?' sl':''),`<b>${t}</b><span>${e(v)}</span>`)).join('')+(PM?d('er','в приёмке нет: '+PM):'')):SM&&!NC?d('er','нет приёмки: что сам проверил, нравится ли, слабое место, не костыль, везде, глазами нового, лучше, чем просили (поле priyomka)'):'';
@@ -243,7 +244,7 @@ mr.innerHTML=`<style>
 .sw{font-size:14px;color:var(--text-primary)}
 .sw i{margin-top:1px;font-size:16px;color:var(--text-accent)}
 .sw b{font-weight:500;color:var(--text-accent)}
-.sw.nc,.sw.nc i{color:var(--text-muted)}
+.sw.nc,.sw.nc i{color:var(--text-muted)}${OG?'.og{margin:14px 0 8px;max-width:100%}.og span{overflow-wrap:anywhere}':''}
 .kop{display:grid;gap:8px;justify-self:stretch}
 .fr,.km,.er{padding:10px 12px;border-radius:var(--radius);overflow-wrap:anywhere;background:var(--surface-1);border:.5px solid var(--border-strong)}
 .km{font:13px/1.45 var(--font-mono)}
