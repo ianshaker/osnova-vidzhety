@@ -442,19 +442,25 @@ NR=B=>{const ER=t=>d('o-er',e(t));try{
 const V=YO(B.verdikt),vt=Y(V.t),vp=Y(V.p),K=Array.isArray(VT[V.ton])?VT[V.ton]:0,kz=K||VT.vopros,
 Fa=Ls(B.fakty).map(YO).slice(0,4),Fk=Fa.filter(f=>Y(f.n)&&Y(f.t)),
 Da=Ls(B.delaem).map(YO).slice(0,3),Dk=Da.filter(v=>Y(v.kto)&&Y(v.t)),
+PU=v=>typeof v=='string'?{t:v}:YO(v),
+PP=Ls(B.problema_punkty).map(PU).slice(0,6),PK=PP.filter(v=>Y(v.t)),
+DY=Ls(B.delayu).map(PU).slice(0,4),DK=DY.filter(v=>Y(v.t)),OT=Ls(B.ot_tebya).map(PU).slice(0,3),OK=OT.filter(v=>Y(v.t)),NP=DY.length||OT.length||PP.length&&!Da.length,
+pn=(a,c)=>d('o-nv-x o-nv-xp '+c,a.map((v,i)=>d('o-nv-f o-nv-fp',`<b class="o-nv-pn">${i+1}</b>`+d('o-nv-q',`<span class="o-nv-pt">${ty(v.t)}</span>`+(Y(v.p)?`<span class="o-nv-r">${ty(v.p)}</span>`:'')))).join('')),
+pnw=(DY.length?'<h3 class="o-nv-j">Делаю я</h3>'+pn(DK,'o-nv-pg')+(DY.length>DK.length?ER('delayu — у каждого пункта t (заголовок) и p (пояснение)'):''):ER('нет delayu — что делаю я: delayu:[{t, p}], от 1 до 4'))+(OT.length?'<h3 class="o-nv-j">Нужно от тебя</h3>'+pn(OK,'o-nv-pg')+(OT.length>OK.length?ER('ot_tebya — у каждого пункта t (заголовок) и p (пояснение)'):''):''),
 Pc=Ls(B.pochemu).map(YO),WQ=['Лечит причину?','Не костыль?','Лучше других путей?'],
 Bd=Ls(B.budet).map(v=>{const o=typeof v=='string'?{ok:v}:YO(v),bl=Y(o.bylo),st=Y(o.stalo),ok=Y(o.ok);
 return ok?`<span class="o-nv-ch">${ic('check')}<span>${ty(ok)}</span></span>`:bl||st?`<span class="o-nv-ch o-nv-cb">${Y(o.t)?`<span class="o-nv-ct">${ty(o.t)}</span> `:''}<b>${bl?`<span class="o-nv-c1">${e(bl)}</span>`:''}${bl&&st?'<span class="o-nv-c2">→</span>':''}${st?`<span class="o-nv-c3">${e(st)}</span>`:''}</b></span>`:''}).filter(Boolean).slice(0,4),
 hd=d('o-nv-h o-'+kz[0],(vt?d('o-nv-k',`<span class="o-nv-v"><i class="o-nv-c">${ic(kz[1])}</i>${ty(vt)}</span>`+(vp?`<span class="o-nv-u"><span class="o-nv-d">—&nbsp;</span>${ty(vp)}</span>`:'')):ER('нет verdikt.t — вердикт, до 4 слов: verdikt:{ton, t, p}'))+(K?'':ER('verdikt.ton — da, net, sporno или vopros'))+(Y(B.vopros)?`<p class="o-nv-a"><b>Ты спросил:</b> ${ty(B.vopros)}</p>`:'')),
 pb=d('o-nv-s o-nv-p',`<span class="o-nv-t">${ic('alert-circle')}Проблема${Y(B.src)?` <span class="o-nv-tz">${ty(B.src)}</span>`:''}</span>`+(Y(B.problema)?`<p class="o-nv-n">${ty(B.problema)}</p>`:ER('нет problema — что не так, одной строкой до 12 слов'))
++(PK.length?pn(PK,'o-nv-pr'):'')+(PP.length>PK.length?ER('problema_punkty — у каждого пункта t (заголовок) и p (пояснение)'):'')
 +(Fk.length?d('o-nv-x',Fk.map(f=>{const n=Y(f.n),m=n.match(/^([0-9][0-9.,%+]*(?:\s[0-9]{3})*)\s+([\p{L}₽$€].*)$/u);
 return d('o-nv-f',`<b class="o-nv-g">${m?`<span class="o-nv-gv">${e(m[1])}</span> <span class="o-nv-gu">${e(m[2])}</span>`:e(n)}</b>`+d('o-nv-q',`<span class="o-nv-l">${ty(f.t)}</span>`+(Y(f.p)?`<span class="o-nv-r">${ty(f.p)}</span>`:'')))}).join('')):'')
 +(Fa.length>Fk.length?ER('fakty — у каждого n (число) и t (что это)'):'')),
 dm='delaem — у каждого пункта kto («Ты» или «Я») и t',
 sl=d('o-nv-s o-nv-b',`<span class="o-nv-t">${ic('bulb')}Лучшее решение — предлагаю</span>`+(Y(B.sut)?`<h2 class="o-nv-e">${ak(B.sut)}</h2>`:ER('нет sut — суть решения до 14 слов, главное — в **двух звёздочках**'))
-+'<h3 class="o-nv-j">Что делаем</h3>'+(Dk.length?d('o-nv-dl',Dk.map(v=>{const pt=Ls(v.put).map(Y).filter(Boolean).slice(0,6),pp=Y(v.p);
++(NP?pnw:'<h3 class="o-nv-j">Что делаем</h3>'+(Dk.length?d('o-nv-dl',Dk.map(v=>{const pt=Ls(v.put).map(Y).filter(Boolean).slice(0,6),pp=Y(v.p);
 return d('o-nv-y',`<p class="o-nv-i"><span class="o-nv-wh">${e(Y(v.kto))}</span><span class="o-nv-dx">— ${ty(v.t)}${pt.length||pp?':':''}</span></p>`+(pt.length?d('o-nv-ph',pt.map((s,i)=>`<span class="o-nv-st">${i?'<i>→</i> ':''}<span class="o-nv-sx${s.length<=40?' o-nv-w':''}">${i==pt.length-1?`<b>${e(s)}</b>`:e(s)}</span></span>`).join('')):'')+(pp?`<p class="o-nv-dt">${ty(pp)}</p>`:''))}).join('')):ER(Da.length?dm:'нет delaem — что делаем: delaem:[{kto, t, put, p}], от 1 до 3'))
-+(Dk.length&&Da.length>Dk.length?ER(dm):'')+(Bd.length?'<h3 class="o-nv-j">Что будет у тебя</h3>'+d('o-nv-cs'+(Ls(B.budet).some(v=>v&&typeof v=='object'&&(String(Y(v.bylo)||'')+String(Y(v.stalo)||'')).replace(/[^A-Za-zА-Яа-яЁё]/g,'').length>6)?' o-nv-cw':''),Bd.join('')):'')),
++(Dk.length&&Da.length>Dk.length?ER(dm):''))+(Bd.length?'<h3 class="o-nv-j">Что будет у тебя</h3>'+d('o-nv-cs'+(Ls(B.budet).some(v=>v&&typeof v=='object'&&(String(Y(v.bylo)||'')+String(Y(v.stalo)||'')).replace(/[^A-Za-zА-Яа-яЁё]/g,'').length>6)?' o-nv-cw':''),Bd.join('')):'')),
 wy=d('o-nv-s o-nv-m','<h3>Почему это лучшее</h3>'+(Pc.length!=3?ER(Pc.length?'pochemu — ровно три, сейчас '+Pc.length:'нет pochemu — ровно три: pochemu:[{o, inache}]'):'')+(Pc.slice(0,3).some(r=>!Y(r.o)||!Y(r.inache))?ER('pochemu — у каждого o (ответ) и inache (чем хуже другой путь)'):'')
 +Pc.slice(0,3).map((r,i)=>d('o-nv-rw',`<i class="o-nv-rc">${ic('check')}</i>`+d('o-nv-rb',`<b class="o-nv-rq">${e(Y(r.v)||WQ[i])}</b>`+(Y(r.o)?`<p class="o-nv-ra"><b>Да</b>&nbsp;— ${ty(r.o)}</p>`:'')+(Y(r.inache)?`<p class="o-nv-rn">Иначе: ${ty(r.inache)}</p>`:'')))).join(''));
 return`<article class="o-nv-o">${hd+pb+sl+wy+PG(B.predlagayu)}</article>`}catch(x){return ER('Решение не нарисовалось: '+(x?.message??x))}},
@@ -677,6 +683,16 @@ ot.innerHTML=`<style>
 .o-nv-q{min-width:0;display:grid;gap:2px;align-self:center}
 .o-nv-l{font-size:14px;line-height:20px;font-weight:500;text-wrap:pretty}
 .o-nv-r{font-size:12.5px;line-height:17px;color:var(--text-secondary);text-wrap:pretty}
+.o-nv-xp{column-gap:12px}
+.o-nv-xp+.o-nv-x{margin-top:8px}
+.o-nv-pg+.o-nv-x,.o-nv-pg+.o-nv-j{margin-top:14px}
+.o-nv-fp{align-items:start;padding:11px 14px}
+.o-nv-pn{align-self:start;display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border-radius:50%;font-size:13px;line-height:1;font-weight:750;font-variant-numeric:tabular-nums;background:var(--c);color:var(--b)}
+.o-nv-pr{--c:var(--text-danger);--b:var(--bg-danger)}
+.o-nv-pg{--c:var(--text-success);--b:var(--bg-success);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-success) 28%,transparent)}
+.o-nv-pg .o-nv-f+.o-nv-f{border-top-color:color-mix(in srgb,var(--text-success) 20%,transparent)}
+.o-nv-pt{font-size:14.5px;line-height:20px;font-weight:700;text-wrap:pretty}
+.o-nv-xp .o-nv-r{font-size:13px;line-height:18px}
 .o-nv-b{padding:13px;background:color-mix(in srgb,var(--bg-success) 78%,var(--surface-2));border:2px solid color-mix(in srgb,var(--text-success) 60%,transparent);box-shadow:0 2px 8px color-mix(in srgb,var(--text-success) 14%,transparent)}
 .o-nv-b .o-nv-t{color:var(--text-success)}
 .o-nv-e{margin:7px 0 14px;font-size:clamp(21px,5.6cqi,28px);line-height:1.2;font-weight:750;letter-spacing:-.018em;text-wrap:balance}
