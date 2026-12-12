@@ -434,6 +434,7 @@ YO=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},
 ty=s=>e(s).replace(/(?<![A-Za-zА-Яа-яЁё])([A-Za-zА-Яа-яЁё]{1,3})\s(?=\S)/g,'$1 ').replace(/(\d)\s(?=[A-Za-zА-Яа-яЁё«])/g,'$1 ').replace(/\s+—/g,' —').replace(/«[^«»]{1,22}»/g,m=>`<span class="o-nv-w">${m}</span>`),
 ak=s=>{const P=ty(s).split('**');return P.length%2?P.map((p,k)=>k%2?`<em>${p}</em>`:p).join(''):P.join('')},
 VT={da:['gr','check'],net:['rd','x'],sporno:['yl','exclamation-mark'],vopros:['bl','question-mark']},
+IK={pravilo:'book-2',storozh:'shield-check',proverka:'checklist',tekst:'message-2',pismo:'mail',ekran:'layout-dashboard',knopka:'hand-click',dannye:'database',udalit:'trash',pochinka:'tool',nastrojka:'adjustments',vremya:'clock',dengi:'coin',telefon:'device-mobile',komp:'device-laptop',papka:'folder',poisk:'search',zapusk:'rocket',smotri:'eye',da:'thumb-up',vhod:'key',foto:'photo',kod:'code',ssylka:'link'},IV=Object.values(IK),IL=Object.keys(IK).join(', '),
 PG=(L,sm)=>{const I=Ls(L).map(v=>Array.isArray(v)?{t:v[0],p:v[1]}:v&&typeof v=='object'?v:{t:v}).filter(v=>Y(v.t)||Y(v.p)).slice(0,3);
 const pl=I.some(v=>Y(v.bylo)||Y(v.stalo)||Y(v.kadr)),gl=s=>s.replace(/^([^\s<>]{1,10}) (?=[^\s<>]{1,10}(?: |$))/,'$1&nbsp;');
 return I.length?d('o-nv-s o-nv-sg',d('o-nv-sh',`<i class="o-nv-si">${ic('sparkles')}</i><span class="o-nv-sn">Ты не просил — предлагаю${sm?`<small>${e(sm)}</small>`:''}</span>`)+(pl?'<ul>':'<ul class="o-nv-ul">')+I.map(v=>{const bl=Y(v.bylo),st=Y(v.stalo),kd=Y(v.kadr).slice(0,6),ds=Y(v.p)||bl||st;
@@ -446,7 +447,18 @@ PU=v=>typeof v=='string'?{t:v}:YO(v),
 PP=Ls(B.problema_punkty).map(PU).slice(0,6),PK=PP.filter(v=>Y(v.t)),
 DY=Ls(B.delayu).map(PU).slice(0,4),DK=DY.filter(v=>Y(v.t)),OT=Ls(B.ot_tebya).map(PU).slice(0,3),OK=OT.filter(v=>Y(v.t)),NP=DY.length||OT.length||PP.length&&!Da.length,
 pn=(a,c)=>d('o-nv-x o-nv-xp '+c,a.map((v,i)=>d('o-nv-f o-nv-fp',`<b class="o-nv-pn">${i+1}</b>`+d('o-nv-q',`<span class="o-nv-pt">${ty(v.t)}</span>`+(Y(v.p)?`<span class="o-nv-r">${ty(v.p)}</span>`:'')))).join('')),
-pnw=(DY.length?'<h3 class="o-nv-j">Делаю я</h3>'+pn(DK,'o-nv-pg')+(DY.length>DK.length?ER('delayu — у каждого пункта t (заголовок) и p (пояснение)'):''):ER('нет delayu — что делаю я: delayu:[{t, p}], от 1 до 4'))+(OT.length?'<h3 class="o-nv-j">Нужно от тебя</h3>'+pn(OK,'o-nv-pg')+(OT.length>OK.length?ER('ot_tebya — у каждого пункта t (заголовок) и p (пояснение)'):''):''),
+nvv=a=>a.some(v=>Y(v.i)||Y(v.u)||Ls(v.z).length),
+pv=(S,sec,lab)=>{const er=[],dl=sec=='delayu',zk=dl?PK.length:0,K=S.filter(v=>Y(v.t));let lv=0;const LI=()=>lv++?' списка выше':': '+IL,
+L=S.map((v,j)=>{if(!Y(v.t))return'';const n=sec+'['+(j+1)+']',ii=Y(v.i),ik={}.hasOwnProperty.call(IK,ii)?IK[ii]:IV.includes(ii)?ii:'',zr=Ls(v.z);let zs=[];
+if(!ii)er.push(n+'.i — значок из'+LI());else if(!ik)er.push(n+'.i — значок «'+ii+'» не знаю — бери из'+LI());
+if(!Y(v.u))er.push(n+'.u — '+(dl?'что изменится у тебя':'зачем это тебе'));
+if(zr.length&&!dl)er.push(n+'.z — «закрывает» бывает только у delayu');
+else if(zr.length&&!zk)er.push(n+'.z — в «Проблеме» нет пунктов (problema_punkty)');
+else if(zr.length){const nu=[];let bd=0;zr.forEach(x=>{const k=typeof x=='number'?x:/^\s*\d+\s*$/.test(String(x))?+x:NaN;if(!Number.isInteger(k))bd=1;else if(!nu.includes(k))nu.push(k)});
+if(bd)er.push(n+'.z — номера пунктов проблемы числами: z:[1,2]');nu.filter(k=>k<1||k>zk).forEach(k=>er.push(n+'.z — нет пункта проблемы '+k));zs=nu.filter(k=>k>=1&&k<=zk).slice(0,6)}
+return d('o-nv-f o-nv-fp o-nv-fv',`<b class="o-nv-vi">${ic(ik||'circle-check')}</b>`+d('o-nv-q',`<span class="o-nv-pt">${ty(v.t)}</span>`+(Y(v.u)?`<span class="o-nv-vu"><b>${lab}</b> ${ty(v.u)}</span>`:Y(v.p)?`<span class="o-nv-r">${ty(v.p)}</span>`:'')+(zs.length?`<span class="o-nv-vz">закрывает ${zs.map(k=>`<b>${k}</b>`).join('')}</span>`:'')))});
+return(K.length?d('o-nv-x o-nv-xp o-nv-pg o-nv-pv',L.join('')):'')+(S.length>K.length?ER(sec+' — у каждого пункта t (заголовок), i (значок) и u («'+lab.slice(0,-1)+'»)'):'')+er.map(ER).join('')},
+pnw=(DY.length?'<h3 class="o-nv-j">Делаю я</h3>'+(nvv(DY)?pv(DY,'delayu','У тебя:'):pn(DK,'o-nv-pg')+(DY.length>DK.length?ER('delayu — у каждого пункта t (заголовок) и p (пояснение)'):'')):ER('нет delayu — что делаю я: delayu:[{t, p}], от 1 до 4'))+(OT.length?'<h3 class="o-nv-j">Нужно от тебя</h3>'+(nvv(OT)?pv(OT,'ot_tebya','Зачем:'):pn(OK,'o-nv-pg')+(OT.length>OK.length?ER('ot_tebya — у каждого пункта t (заголовок) и p (пояснение)'):'')):''),
 Pc=Ls(B.pochemu).map(YO),WQ=['Лечит причину?','Не костыль?','Лучше других путей?'],
 Bd=Ls(B.budet).map(v=>{const o=typeof v=='string'?{ok:v}:YO(v),bl=Y(o.bylo),st=Y(o.stalo),ok=Y(o.ok);
 return ok?`<span class="o-nv-ch">${ic('check')}<span>${ty(ok)}</span></span>`:bl||st?`<span class="o-nv-ch o-nv-cb">${Y(o.t)?`<span class="o-nv-ct">${ty(o.t)}</span> `:''}<b>${bl?`<span class="o-nv-c1">${e(bl)}</span>`:''}${bl&&st?'<span class="o-nv-c2">→</span>':''}${st?`<span class="o-nv-c3">${e(st)}</span>`:''}</b></span>`:''}).filter(Boolean).slice(0,4),
@@ -693,6 +705,12 @@ ot.innerHTML=`<style>
 .o-nv-pg .o-nv-f+.o-nv-f{border-top-color:color-mix(in srgb,var(--text-success) 20%,transparent)}
 .o-nv-pt{font-size:14.5px;line-height:20px;font-weight:700;text-wrap:pretty}
 .o-nv-xp .o-nv-r{font-size:13px;line-height:18px}
+.o-nv-pv .o-nv-fv{grid-template-columns:30px minmax(0,1fr);column-gap:12px}
+.o-nv-pv .o-nv-vi{align-self:start;display:grid;place-items:center;width:30px;height:30px;margin-top:-4px;border-radius:9px;background:var(--bg-success);color:var(--text-success);font-size:18px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-success) 25%,transparent)}
+.o-nv-pv .o-nv-vu{font-size:13.5px;line-height:19px;color:var(--text-primary);text-wrap:pretty}
+.o-nv-pv .o-nv-vu b{color:var(--text-success);font-weight:700}
+.o-nv-pv .o-nv-vz{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px;font-size:12px;line-height:16px;color:var(--text-secondary)}
+.o-nv-pv .o-nv-vz b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;line-height:1;font-weight:750;background:var(--text-danger);color:var(--bg-danger)}
 .o-nv-b{padding:13px;background:color-mix(in srgb,var(--bg-success) 78%,var(--surface-2));border:2px solid color-mix(in srgb,var(--text-success) 60%,transparent);box-shadow:0 2px 8px color-mix(in srgb,var(--text-success) 14%,transparent)}
 .o-nv-b .o-nv-t{color:var(--text-success)}
 .o-nv-e{margin:7px 0 14px;font-size:clamp(21px,5.6cqi,28px);line-height:1.2;font-weight:750;letter-spacing:-.018em;text-wrap:balance}
