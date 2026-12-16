@@ -445,7 +445,8 @@ Fa=Ls(B.fakty).map(YO).slice(0,4),Fk=Fa.filter(f=>Y(f.n)&&Y(f.t)),
 Da=Ls(B.delaem).map(YO).slice(0,3),Dk=Da.filter(v=>Y(v.kto)&&Y(v.t)),
 PU=v=>typeof v=='string'?{t:v}:YO(v),
 PP=Ls(B.problema_punkty).map(PU).slice(0,6),PK=PP.filter(v=>Y(v.t)),
-DY=Ls(B.delayu).map(PU).slice(0,4),DK=DY.filter(v=>Y(v.t)),OT=Ls(B.ot_tebya).map(PU).slice(0,3),OK=OT.filter(v=>Y(v.t)),NP=DY.length||OT.length||PP.length&&!Da.length,
+DA=Ls(B.delayu).map(PU),N3=!!(Ls(B.kto).length||Y(B.dalshe)||PP.some(v=>Ls(v.scena).length||Y(v.itog))||DA.some(v=>Ls(v.scena).length||Y(v.itog))),
+DY=DA.slice(0,N3?5:4),DK=DY.filter(v=>Y(v.t)),OT=Ls(B.ot_tebya).map(PU).slice(0,3),OK=OT.filter(v=>Y(v.t)),NP=DY.length||OT.length||PP.length&&!Da.length,
 pn=(a,c)=>d('o-nv-x o-nv-xp '+c,a.map((v,i)=>d('o-nv-f o-nv-fp',`<b class="o-nv-pn">${i+1}</b>`+d('o-nv-q',`<span class="o-nv-pt">${ty(v.t)}</span>`+(Y(v.p)?`<span class="o-nv-r">${ty(v.p)}</span>`:'')))).join('')),
 nvv=a=>a.some(v=>Y(v.i)||Y(v.u)||Ls(v.z).length),
 pv=(S,sec,lab)=>{const er=[],dl=sec=='delayu',zk=dl?PK.length:0,K=S.filter(v=>Y(v.t));let lv=0;const LI=()=>lv++?' списка выше':': '+IL,
@@ -458,13 +459,41 @@ else if(zr.length){const nu=[];let bd=0;zr.forEach(x=>{const k=typeof x=='number
 if(bd)er.push(n+'.z — номера пунктов проблемы числами: z:[1,2]');nu.filter(k=>k<1||k>zk).forEach(k=>er.push(n+'.z — нет пункта проблемы '+k));zs=nu.filter(k=>k>=1&&k<=zk).slice(0,6)}
 return d('o-nv-f o-nv-fp o-nv-fv',`<b class="o-nv-vi">${ic(ik||'circle-check')}</b>`+d('o-nv-q',`<span class="o-nv-pt">${ty(v.t)}</span>`+(Y(v.u)?`<span class="o-nv-vu"><b>${lab}</b> ${ty(v.u)}</span>`:Y(v.p)?`<span class="o-nv-r">${ty(v.p)}</span>`:'')+(zs.length?`<span class="o-nv-vz">закрывает ${zs.map(k=>`<b>${k}</b>`).join('')}</span>`:'')))});
 return(K.length?d('o-nv-x o-nv-xp o-nv-pg o-nv-pv',L.join('')):'')+(S.length>K.length?ER(sec+' — у каждого пункта t (заголовок), i (значок) и u («'+lab.slice(0,-1)+'»)'):'')+er.map(ER).join('')},
-pnw=(DY.length?'<h3 class="o-nv-j">Делаю я</h3>'+(nvv(DY)?pv(DY,'delayu','У тебя:'):pn(DK,'o-nv-pg')+(DY.length>DK.length?ER('delayu — у каждого пункта t (заголовок) и p (пояснение)'):'')):ER('нет delayu — что делаю я: delayu:[{t, p}], от 1 до 4'))+(OT.length?'<h3 class="o-nv-j">Нужно от тебя</h3>'+(nvv(OT)?pv(OT,'ot_tebya','Зачем:'):pn(OK,'o-nv-pg')+(OT.length>OK.length?ER('ot_tebya — у каждого пункта t (заголовок) и p (пояснение)'):'')):''),
+KT=Ls(B.kto).map(YO).slice(0,4),KK=KT.filter(v=>Y(v.imya)&&Y(v.chto)),eB=[],eR=[],LB={seychas:'Сейчас',budet:'Будет, если не менять',bylo:'Было'},
+KS=KK.length?d('o-nv-kt','<small>Кто есть кто</small>'+KK.map(v=>d('o-nv-kr',`<b>${e(Y(v.imya))}</b> — ${ty(v.chto)}`)).join('')):'',
+Sk=n=>{const m=n%100,l=m%10;return m>10&&m<20||!l||l>4?'правил':l==1?'правило':'правила'},
+ZQ=(v,n)=>{const zr=Ls(v.z),er=[];let zs=[];
+if(zr.length&&!PK.length)er.push(n+'.z — в «Проблеме» нет пунктов (problema_punkty)');
+else if(zr.length){const nu=[];let bd=0;zr.forEach(x=>{const k=typeof x=='number'?x:/^\s*\d+\s*$/.test(String(x))?+x:NaN;if(!Number.isInteger(k))bd=1;else if(!nu.includes(k))nu.push(k)});
+if(bd)er.push(n+'.z — номера пунктов проблемы числами: z:[1,2]');nu.filter(k=>k<1||k>PK.length).forEach(k=>er.push(n+'.z — нет пункта проблемы '+k));zs=nu.filter(k=>k>=1&&k<=PK.length)}
+return[zs,er]},
+SN=(a,n,E)=>{const S=Ls(a).map(YO),w=[];let h='',i=0,bd=0;
+while(i<S.length){const s=S[i],t=Y(s.t),p=Y(s.pishet),v=Y(s.vnutri),x=Y(s.ekran),k=Y(s.tekst),c=Y(s.chislo);
+if(!t||!(p||v||x||k||c)){bd++;i++}
+else if(p){const q=Ls(s.knopki).map(Y).filter(Boolean);w.includes(p)||w.push(p);h+=d('o-nv-m3 o-nv-m3'+(w.indexOf(p)%2?2:1),`<small>${e(p)}</small>${ty(t)}`+(q.length?d('o-nv-k3',q.map(y=>`<span>${e(y)}</span>`).join('')):''));i++}
+else if(v){const g=[];while(i<S.length&&Y(S[i].vnutri)===v){Y(S[i].t)?g.push(Y(S[i].t)):bd++;i++}h+=d('o-nv-t3a',`<small>${e(v)} · внутри, людям не видно</small>`+g.map(y=>`<span>${ty(y)}</span>`).join(''))}
+else{h+=x?d('o-nv-t3e',`<small>на экране: ${e(x)}</small>${ty(t)}`):k?d('o-nv-t3d',`<small>написано в: ${e(k)}</small>${ty(t)}`):d('o-nv-t3z',`<b>${e(c)}</b><span>${ty(t)}`+(Y(s.iz)?`<small>откуда: ${e(Y(s.iz))}</small>`:'')+'</span>');i++}}
+if(bd)E.push(n+'.scena — у каждого шага pishet, vnutri, ekran, tekst или chislo и t');
+return h},
+TB=(b,k)=>{const sc=Ls(b.scena).length||Y(b.itog),kg=Y(b.kogda),n='problema_punkty['+(k+1)+']',rl=DK.filter(r=>ZQ(r,'')[0].includes(k+1)),lb={}.hasOwnProperty.call(LB,kg)?LB[kg]:LB.seychas;
+if(kg&&!{}.hasOwnProperty.call(LB,kg))eB.push(n+'.kogda — seychas, budet или bylo');
+return d('o-nv-t3 '+(sc?'o-nv-t3b':'o-nv-t3f'),d('o-nv-t3h',`<b class="o-nv-t3n">${k+1}</b><span>${ty(b.t)}</span>`)
++(sc||Y(b.p)?d('o-nv-t3g',(sc?`<span class="o-nv-t3l">${lb}</span>`+d('o-nv-t3s',SN(b.scena,n,eB)+(Y(b.itog)?d('o-nv-t3i','✗ '+ty(b.itog)):'')):'')+(Y(b.p)?`<span class="o-nv-t3l">${sc?'Чем плохо':'Суть'}</span>`+d('o-nv-t3x',ty(b.p)):'')):'')
++(rl.length?d('o-nv-t3w',rl.map(r=>`<span>→ правило ${DK.indexOf(r)+1}: ${ty(r.t)}</span>`).join('')):Y(b.ne_chinyu)?d('o-nv-t3q','<b>Не чиню:</b> '+ty(b.ne_chinyu)):sc?d('o-nv-t3y','нет правила на эту беду — допиши правило или «не чиню, потому что…»'):''))},
+TR=(r,j)=>{const k=DK.indexOf(r),os=!!r.ostayotsya,n='delayu['+(j+1)+']',[z,ze]=ZQ(r,n),sc=Ls(r.scena).length||Y(r.itog),po=Y(r.poch)||Y(r.inache);
+eR.push(...ze);
+return d('o-nv-t3 '+(os?'o-nv-t3o':'o-nv-t3r'),d('o-nv-t3h',`<b class="o-nv-t3n">${k+1}</b><span>${ty(r.t)}</span>`)
++(z.length?d('o-nv-t3c',z.map(m=>`<span>← беда ${m}: ${ty(PK[m-1].t)}</span>`).join('')):'')
++(sc||po?d('o-nv-t3g',(sc?`<span class="o-nv-t3l">${os?'Как и сейчас':'Как будет'}</span>`+d('o-nv-t3s',SN(r.scena,n,eR)+(Y(r.itog)?d('o-nv-t3i','✓ '+ty(r.itog)):'')):'')+(po?'<span class="o-nv-t3l">Почему</span>'+d('o-nv-t3x',ty(r.poch)+(Y(r.inache)?d('o-nv-t3v','Иначе: '+ty(r.inache)):'')):'')):''))},
+TS=N3?PK.map(TB).join(''):'',NG=DK.filter(v=>!v.ostayotsya).length,
+RH=N3&&DY.length?`<h3 class="o-nv-h3">Что меняем — ${NG} ${Sk(NG)}${DK.length>NG?' · оставляю как есть — '+(DK.length-NG):''}</h3>`+DY.map((r,j)=>Y(r.t)?TR(r,j):'').join('')+eR.map(ER).join('')+(DY.length>DK.length?ER('delayu — у каждого пункта t: что меняем, одной фразой'):''):'',
+pnw=(DY.length?(N3?RH:'<h3 class="o-nv-j">Делаю я</h3>'+(nvv(DY)?pv(DY,'delayu','У тебя:'):pn(DK,'o-nv-pg')+(DY.length>DK.length?ER('delayu — у каждого пункта t (заголовок) и p (пояснение)'):''))):ER('нет delayu — что делаю я: delayu:[{t, p}], от 1 до 4'))+(N3&&Y(B.dalshe)?d('o-nv-t3p','<b>Дальше делаю:</b> '+ty(B.dalshe)):'')+(OT.length?'<h3 class="o-nv-j">Нужно от тебя</h3>'+(nvv(OT)?pv(OT,'ot_tebya','Зачем:'):pn(OK,'o-nv-pg')+(OT.length>OK.length?ER('ot_tebya — у каждого пункта t (заголовок) и p (пояснение)'):'')):''),
 Pc=Ls(B.pochemu).map(YO),WQ=['Лечит причину?','Не костыль?','Лучше других путей?'],
 Bd=Ls(B.budet).map(v=>{const o=typeof v=='string'?{ok:v}:YO(v),bl=Y(o.bylo),st=Y(o.stalo),ok=Y(o.ok);
 return ok?`<span class="o-nv-ch">${ic('check')}<span>${ty(ok)}</span></span>`:bl||st?`<span class="o-nv-ch o-nv-cb">${Y(o.t)?`<span class="o-nv-ct">${ty(o.t)}</span> `:''}<b>${bl?`<span class="o-nv-c1">${e(bl)}</span>`:''}${bl&&st?'<span class="o-nv-c2">→</span>':''}${st?`<span class="o-nv-c3">${e(st)}</span>`:''}</b></span>`:''}).filter(Boolean).slice(0,4),
 hd=d('o-nv-h o-'+kz[0],(vt?d('o-nv-k',`<span class="o-nv-v"><i class="o-nv-c">${ic(kz[1])}</i>${ty(vt)}</span>`+(vp?`<span class="o-nv-u"><span class="o-nv-d">—&nbsp;</span>${ty(vp)}</span>`:'')):ER('нет verdikt.t — вердикт, до 4 слов: verdikt:{ton, t, p}'))+(K?'':ER('verdikt.ton — da, net, sporno или vopros'))+(Y(B.vopros)?`<p class="o-nv-a"><b>Ты спросил:</b> ${ty(B.vopros)}</p>`:'')),
 pb=d('o-nv-s o-nv-p',`<span class="o-nv-t">${ic('alert-circle')}Проблема${Y(B.src)?` <span class="o-nv-tz">${ty(B.src)}</span>`:''}</span>`+(Y(B.problema)?`<p class="o-nv-n">${ty(B.problema)}</p>`:ER('нет problema — что не так, одной строкой до 12 слов'))
-+(PK.length?pn(PK,'o-nv-pr'):'')+(PP.length>PK.length?ER('problema_punkty — у каждого пункта t (заголовок) и p (пояснение)'):'')
++(N3?KS+TS+eB.map(ER).join('')+(KT.length>KK.length?ER('kto — у каждого пункта imya (кто это) и chto (что делает)'):''):PK.length?pn(PK,'o-nv-pr'):'')+(PP.length>PK.length?ER('problema_punkty — у каждого пункта t (заголовок) и p (пояснение)'):'')
 +(Fk.length?d('o-nv-x',Fk.map(f=>{const n=Y(f.n),m=n.match(/^([0-9][0-9.,%+]*(?:\s[0-9]{3})*)\s+([\p{L}₽$€].*)$/u);
 return d('o-nv-f',`<b class="o-nv-g">${m?`<span class="o-nv-gv">${e(m[1])}</span> <span class="o-nv-gu">${e(m[2])}</span>`:e(n)}</b>`+d('o-nv-q',`<span class="o-nv-l">${ty(f.t)}</span>`+(Y(f.p)?`<span class="o-nv-r">${ty(f.p)}</span>`:'')))}).join('')):'')
 +(Fa.length>Fk.length?ER('fakty — у каждого n (число) и t (что это)'):'')),
@@ -803,6 +832,60 @@ ot.innerHTML=`<style>
 @container (max-width:439px){.o-nv-cw{grid-template-columns:minmax(0,1fr)}.o-nv-cw .o-nv-ch{justify-content:flex-start;padding:6px 11px}}
 @container (max-width:339px){.o-nv-cs{grid-template-columns:minmax(0,1fr)}.o-nv-ch,.o-nv-ch:last-child:nth-child(odd){justify-content:flex-start;padding:6px 11px;font-size:13.5px}.o-nv-ch b{font-size:16px;gap:5px}}
 @container (max-width:299px){.o-nv-t{font-size:10.5px;letter-spacing:.04em}.o-nv-h{--vf:21px}.o-nv-g{font-size:20px;line-height:22px}.o-nv-e{font-size:19px}}
+.o-nv-h3{margin:6px 0 10px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.o-nv-t3{min-width:0;overflow-wrap:anywhere;margin-bottom:12px;padding:14px 16px 16px;border:1px solid var(--border-strong);border-left-width:4px;border-radius:14px;background:var(--surface-1)}
+.o-nv-t3b{border-left-color:var(--text-danger)}
+.o-nv-t3r{border-left-color:var(--fill-success)}
+.o-nv-t3f,.o-nv-t3o{background:var(--surface-2)}
+.o-nv-t3h>span{min-width:0}
+.o-nv-t3h{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:22px;font-weight:600;color:var(--text-primary)}
+.o-nv-t3n{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border-radius:50%;font-size:13px;line-height:1;font-weight:700;background:var(--text-muted);color:var(--surface-1)}
+.o-nv-t3b .o-nv-t3n{background:var(--text-danger);color:var(--bg-danger)}
+.o-nv-t3r .o-nv-t3n{background:var(--fill-success);color:var(--bg-success)}
+.o-nv-t3c,.o-nv-t3w{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 34px}
+.o-nv-t3w{margin-top:10px}
+.o-nv-t3c>span,.o-nv-t3w>span{max-width:100%;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:500;background:var(--bg-danger);color:var(--text-danger)}
+.o-nv-t3w>span{background:var(--bg-success);color:var(--text-success)}
+.o-nv-t3g{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;margin:12px 0 0 34px}
+.o-nv-t3l{font-size:12px;line-height:20px;font-weight:600;color:var(--text-muted)}
+.o-nv-t3x{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.o-nv-t3v{margin-top:3px;font-size:13px;color:var(--text-muted)}
+.o-nv-t3s{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.o-nv-m3{max-width:88%;padding:7px 11px;border-radius:12px;font-size:13.5px;line-height:19px;color:var(--text-primary)}
+.o-nv-m3 small,.o-nv-t3a small,.o-nv-t3e small,.o-nv-t3d small{display:block;margin-bottom:1px;font-size:11px;font-weight:600;color:var(--text-muted)}
+.o-nv-m31{justify-self:start;border-top-left-radius:4px;background:var(--surface-2)}
+.o-nv-m32{justify-self:end;border-top-right-radius:4px}
+.o-nv-t3b .o-nv-m32{background:var(--bg-accent)}
+.o-nv-t3r .o-nv-m32{background:var(--bg-success)}
+.o-nv-t3o .o-nv-m3{background:var(--surface-1)}
+.o-nv-k3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.o-nv-k3>span{max-width:100%;padding:2px 10px;border-radius:8px;border:1px solid var(--border-success);background:var(--surface-1);font-size:12.5px;color:var(--text-success)}
+.o-nv-t3a{padding:3px 0 3px 10px;border-left:3px solid var(--border-strong);font-size:13.5px;line-height:19px;color:var(--text-secondary)}
+.o-nv-t3a>span{display:block}
+.o-nv-t3a>span+span{margin-top:3px}
+.o-nv-t3e{padding:7px 11px;border:1px dashed var(--border-strong);border-radius:10px;font-size:13.5px;line-height:19px;color:var(--text-primary)}
+.o-nv-t3d{padding:7px 11px;border-left:3px solid var(--text-accent);border-radius:0 10px 10px 0;background:var(--bg-accent);font-size:13.5px;line-height:19px;color:var(--text-primary)}
+.o-nv-t3r .o-nv-t3d{border-left-color:var(--fill-success);background:var(--bg-success)}
+.o-nv-t3o .o-nv-t3d{border-left-color:var(--border-strong);background:var(--surface-1)}
+.o-nv-t3z{display:flex;gap:10px;align-items:baseline;font-size:13.5px;line-height:19px;color:var(--text-secondary)}
+.o-nv-t3z>span{min-width:0;overflow-wrap:anywhere}
+.o-nv-t3z b{flex:none;max-width:55%;font-size:20px;line-height:24px;font-weight:700;color:var(--text-primary)}
+.o-nv-t3z small{display:block;font-size:11.5px;color:var(--text-muted)}
+.o-nv-t3i{font-size:13.5px;line-height:19px;font-weight:600}
+.o-nv-t3b .o-nv-t3i{color:var(--text-danger)}
+.o-nv-t3r .o-nv-t3i{color:var(--text-success)}
+.o-nv-t3q{margin:10px 0 0 34px;font-size:13px;line-height:18px;color:var(--text-muted)}
+.o-nv-t3q b{color:var(--text-secondary)}
+.o-nv-t3y{display:inline-block;margin:10px 0 0 34px;padding:4px 10px;border-radius:8px;font-size:12.5px;background:var(--text-danger);color:var(--bg-danger)}
+.o-nv-t3p{margin:4px 0 6px;padding:10px 12px;border-radius:10px;background:var(--surface-1);font-size:13.5px;line-height:19px;color:var(--text-secondary)}
+.o-nv-t3p b{color:var(--text-primary)}
+.o-nv-t3p+.o-nv-j{margin-top:10px}
+.o-nv-kt{display:grid;gap:4px;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-1)}
+.o-nv-kt small{margin-bottom:2px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.o-nv-kr{min-width:0;overflow-wrap:anywhere;font-size:13.5px;line-height:19px;color:var(--text-secondary)}
+.o-nv-kr b{color:var(--text-primary)}
+@container (max-width:520px){.o-nv-t3{padding:12px}.o-nv-t3g{grid-template-columns:minmax(0,1fr);gap:4px;margin-left:0}.o-nv-t3l{margin-top:8px}.o-nv-t3c,.o-nv-t3w,.o-nv-t3q,.o-nv-t3y{margin-left:0}.o-nv-m3{max-width:100%}}
+@container (max-width:299px){.o-nv-t3 .o-nv-w{white-space:normal}}
 .o-wc{display:grid;gap:7px;min-width:0}
 .o-wk{margin-top:-2px;color:var(--text-secondary)}
 .o-wk b{font-weight:600;color:var(--text-primary)}
