@@ -540,6 +540,25 @@ return`<article class="o-sj">`+hd+(vr?'':ER('нет vremya — время сей
 +lb('Дальше')+(lt?d('o-sj-d',(lv?`<b>${e(lv)}</b>`:'')+`<span>${ty(lt)}</span>`):ER('нет dalshe — когда следующий показ и что покажу: {vremya:«17:50», t}'))
 +(lv&&!isNaN(gp)&&gp>720?ER('следующий показ в '+lv+' — раньше «сейчас» ('+vr+'): обещанное время прошло, назови новое'):lv&&!isNaN(gp)&&gp>30?ER('следующий показ через '+gp+' мин — дальше 30 минут от «сейчас»: порция длиннее правила'):'')
 +(lt&&!lv?ER('dalshe без vremya — во сколько покажу: «17:50»'):'')+'</article>'}catch(x){return ER('Ответ «Сейчас» не нарисовался: '+(x?.message??x))}},
+PC=B=>{const ER=t=>d('o-er',e(t));try{
+const T=Y,O=YO,k=Math.floor(nm(B.k)),k1=k>=1?k+1:0,pst=[true,1,'1','true'].includes(B.poslednyaya),tt=T(B.t),zd=T(B.zadacha),
+LN=Ls(B.lenta).slice(0,8).map((v,i)=>{const a=Array.isArray(v)?v:v&&typeof v=='object'?[v.t,v.s]:[v,''];return{t:T(a[0]),s:T(a[1]),i:i+1}}).filter(v=>v.t),
+SO=O(B.sdelano),ST=Ls(SO.t).map(T).filter(Boolean).slice(0,3),GA=Array.isArray(SO.glavnoe)?SO.glavnoe:[SO.glavnoe],gn=T(GA[0]),gc=T(GA[1]),kd=T(SO.kadr),cn=T(SO.cena)||T(B.cena),
+DO=O(B.dalshe),PN=Ls(DO.punkty).map(T).filter(Boolean).slice(0,3),PO=T(DO.poluchish),VR=T(DO.vremya),DL=T(DO.dlit),
+lb=t=>d('o-sj-l',e(t)),av='<i class="o-sj-av o-pc-av" aria-hidden="true">✓</i>',
+hd=d('o-sj-h',`<b class="o-sj-t o-pc-tt"><i class="o-sj-c o-pc-ck" aria-hidden="true">✓</i><span>${e(k>=1?'Порция '+k+' готова':'Порция готова')}${tt?': '+ty(tt):''}</span></b>`+(cn?`<span class="o-sj-m o-pc-m">${e(cn)}</span>`:'')),
+cv=LN.length?`<ol class="o-sj-cv">`+LN.map(v=>{const c=v.s=='da'?'ok':v.s=='dalshe'?'now':'nx';
+return`<li class="o-sj-st o-sj-${c}" aria-label="${c=='ok'?'сделано':c=='now'?'дальше':'впереди'}"><i class="o-sj-c">${c=='ok'?'✓':c=='now'?'':v.i}</i><span class="o-sj-sn">${e(v.t)}${c=='now'?' — дальше':''}</span></li>`}).join('')+'</ol>':ER('нет lenta — все порции задачи по порядку: [[«название», «da» | «dalshe» | «»], …], от 1 до 8'),
+sd=d('o-sj-p o-pc-gr',av+d('o-sj-pb',(ST.length?ST.map(s=>`<p>${ty(s)}</p>`).join(''):ER('нет sdelano.t — что сделал, одной строкой: «Сверил счёт и договор у всех 185 заказов»'))
++(gn?d('o-sj-ch',d('o-sj-cn',`<b>${ty(gn)}</b>`+(gc?`<span>${ty(gc)}</span>`:''))):'')+(kd?d('o-sj-kd',ic('photo')+`<span>${ty(kd)}</span>`):''))),
+tx=PN.map(ty).join('<br>')+(PO?(PN.length?'<br>':'')+`<strong class="o-pc-pl">Ты получишь:</strong> ${ty(PO)}`:''),
+dl=pst?d('o-sj-p o-pc-gr o-pc-fin',av+d('o-sj-pb','<p>Все порции готовы</p>'))
+:lb(k1?'Дальше — порция '+k1:'Дальше — следующая порция')+(B.dalshe==null?ER('нет dalshe — что сделаю в следующей порции: {punkty, poluchish, vremya, dlit}')
+:(VR||tx?d('o-sj-d',(VR?DL?d('o-pc-vt',`<b>${e(VR)}</b><small>${e(DL)}</small>`):`<b>${e(VR)}</b>`:'')+(tx?`<span>${tx}</span>`:'')):'')
++(PN.length?'':ER('нет dalshe.punkty — что сделаю дальше, от 1 до 3 пунктов'))+(PO?'':ER('нет dalshe.poluchish — что получит Ян: «сразу видно, какие заказы перепроверить»'))
++(VR?'':ER('нет dalshe.vremya — к какому часу покажу следующую порцию: «09:00»')));
+return`<article class="o-sj">`+hd+(k>=1?'':ER('нет k — номер готовой порции: k:1'))+lb(zd?`Порции задачи «${zd}»: где мы`:'Порции задачи: где мы')+cv
++lb(k>=1?'Сделано в порции '+k:'Сделано в порции')+sd+dl+'</article>'}catch(x){return ER('Ответ «Порция» не нарисовался: '+(x?.message??x))}},
 RN=B=>{const ER=t=>d('o-er',e(t));try{
 const O=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},T=v=>typeof v=='string'||typeof v=='number'?String(v).trim():'',
 ce=(c,r)=>{c=O(c);const n=T(c.n),b=O(c.bar),a=nm(b.a),z=nm(b.b),q=O(c.dots),N=Math.round(nm(q.n)),k=Math.min(N,92),g=Math.round(N>92?nm(q.ok)/N*92:nm(q.ok))||0;
@@ -608,7 +627,8 @@ return d('o-rs',d('o-pl',hd('alert-circle','Проблема','o-hp')+(B.problem
 +d('o-ac',(B.knopka?bt(B.knopka,B.prompt):'')+d('o-ln o-nt',ic('pencil')+'<span>Не так — напиши словами, что поменять: пришлю новое решение</span>'))))})(),
 sdelano:SD,
 seychas:SC,
-predlagayu:B=>{try{return PG(B.e,Y(B.n))||d('o-er','нет e — пункты: e:[{t, p}], до 3')}catch(x){return d('o-er','Предлагаю не нарисовалось: '+(x?.message??x))}}
+predlagayu:B=>{try{return PG(B.e,Y(B.n))||d('o-er','нет e — пункты: e:[{t, p}], до 3')}catch(x){return d('o-er','Предлагаю не нарисовалось: '+(x?.message??x))}},
+porciya:PC
 },
 bk=B=>{const k=B.b||B.tip||Object.keys(BL).find(x=>B[x]),X={...B,b:k,e:Ls(B.b?B.e:B.e||B[k]||B.strok||B.punkty||B.stroki)};
 return d('o-bk',(X.n&&!/^(sdelano|predlagayu)$/.test(X.b)?d('o-n',e(X.n)):'')+(BL[X.b]?BL[X.b](X):d('o-er','блок «'+e(X.b)+'» не из списка')))},
@@ -1080,6 +1100,18 @@ ${['gr:success','rd:danger','yl:warning','bl:accent'].map(x=>{const[k,t]=x.split
 .o-sj-d b{flex:none;font-size:18px;line-height:22px;color:var(--text-warning);font-variant-numeric:tabular-nums}
 .o-sj-d span{min-width:0;font-size:13.5px;line-height:19px}
 @container (max-width:519px){.o-sj{padding:12px 10px 10px}.o-sj-t{font-size:17px;line-height:22px}.o-sj-cv{flex-direction:column}.o-sj-st{display:grid;grid-template-columns:26px minmax(0,1fr);justify-items:start;align-items:start;gap:10px;padding:0 0 8px;text-align:left;font-size:12.5px;line-height:16px}.o-sj-st:last-child{padding-bottom:0}.o-sj-st .o-sj-sn{padding-top:5px}.o-sj-st::before{display:none}.o-sj-st:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:13px;bottom:-13px;width:3px;background:var(--text-success)}.o-sj-st:has(+.o-sj-nx)::after{background:repeating-linear-gradient(180deg,var(--border-strong) 0 5px,transparent 5px 9px)}.o-sj-g{flex-direction:column;align-items:stretch}.o-sj-gv{max-width:none}.o-sj-tb{width:100%;table-layout:fixed}.o-sj-d{gap:10px;padding:9px 12px}}
+.o-pc-tt{display:flex;gap:8px;align-items:center;min-width:0}
+.o-pc-tt span{min-width:0}
+.o-pc-ck{flex:none;background:var(--bg-success);border-color:var(--text-success);color:var(--text-success);font-size:13px}
+.o-pc-gr{background:var(--bg-success);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--border-success) 60%,transparent)}
+.o-pc-av{background:var(--fill-success)}
+.o-pc-gr .o-sj-ch,.o-pc-gr .o-sj-kd{margin-top:4px}
+.o-pc-fin{align-items:center;margin-top:6px}
+.o-pc-fin p{font-weight:600}
+.o-pc-m{white-space:normal}
+.o-pc-vt{flex:0 1 auto;min-width:0;max-width:40%;display:grid;justify-items:start}
+.o-pc-vt small{font-size:11.5px;line-height:14px;color:var(--text-warning)}
+.o-pc-pl{font-weight:700;color:var(--text-warning)}
 </style>`+(D.zag&&!nv1?d('o-z',(Z?`<span class="o-zn o-${Z[0]}">${ic(Z[1])}</span>`:'')+`<span>${e(D.zag)}</span>`):'')+Ls(D.bloki).filter(Boolean).map(bk).join('');
 ot.role='region';ot.lang='ru';ot.ariaLabel=D.zag||'Ответ';
 ot.onclick=async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;
