@@ -540,6 +540,245 @@ return`<article class="o-sj">`+hd+(vr?'':ER('нет vremya — время сей
 +lb('Дальше')+(lt?d('o-sj-d',(lv?`<b>${e(lv)}</b>`:'')+`<span>${ty(lt)}</span>`):ER('нет dalshe — когда следующий показ и что покажу: {vremya:«17:50», t}'))
 +(lv&&!isNaN(gp)&&gp>720?ER('следующий показ в '+lv+' — раньше «сейчас» ('+vr+'): обещанное время прошло, назови новое'):lv&&!isNaN(gp)&&gp>30?ER('следующий показ через '+gp+' мин — дальше 30 минут от «сейчас»: порция длиннее правила'):'')
 +(lt&&!lv?ER('dalshe без vremya — во сколько покажу: «17:50»'):'')+'</article>'}catch(x){return ER('Ответ «Сейчас» не нарисовался: '+(x?.message??x))}},
+SF=B=>{const ER=t=>d('o-er',e(t));try{
+const T=Y,O=YO,own=(m,k)=>({}).hasOwnProperty.call(m,k),
+nw=h=>h.split(/(<[^>]*>)/).map((s,i)=>i%2?s:s.replace(/([^\s]*[-–][^\s]*)(\u00a0)?/g,(m,w,g)=>w.length>10?m:`<span class="o-sf-nw">${w}</span>`+(g?w.length>6?' ':g:''))).join(''),
+tt=s=>nw(ty(s)),
+g=(w,h,x,c,a='aria-hidden="true"')=>`<svg class="o-sf-i ${c}" viewBox="0 0 ${w} ${h}" ${a}>${x}</svg>`,
+p=(q,c)=>`<path${c?` class="${c}"`:''} d="${q}"/>`,
+r=(x,y,w,h,n,c='o-sf-p')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${n}"/>`,
+o=(x,y,n,c='o-sf-p')=>`<circle class="${c}" cx="${x}" cy="${y}" r="${n}"/>`,
+lap=c=>r(8,3,32,24,4)+p('M2 30h44l-3 4H5z','o-sf-f')+(c||''),
+Z={chat:r(5,3,38,30,6)+p('M5 12h38M12 19h17M12 26h24M11 7.5h.1M16 7.5h.1'),
+finder:'<g transform="translate(6 0) scale(.6)">'+r(0,0,60,60,13,'o-sf-fb')+p('M32 0H47Q60 0 60 13V47Q60 60 47 60H33C30 52 29 44 29 36H36C35 24 34 14 32 0Z','o-sf-fl')+p('M32 0C28 14 27 25 27 36H35M14 17v7M45 17v7M13 41Q30 53 48 41','o-sf-fc')+'</g>',
+chasy:o(24,18,15.5)+p('M24 18V8.5A9.5 9.5 0 1 1 15.8 22.7Z','o-sf-q')+p('M24 9v9l-7 4'),
+noutbuk:lap(p('M15 11h18M15 18h12')),
+'noutbuk-raduga':lap(['M24 15V6a9 9 0 0 1 7.8 4.5z','M24 15l7.8-4.5a9 9 0 0 1 0 9z','M24 15l7.8 4.5A9 9 0 0 1 24 24z','M24 15v9a9 9 0 0 1-7.8-4.5z','M24 15l-7.8 4.5a9 9 0 0 1 0-9z','M24 15l-7.8-4.5A9 9 0 0 1 24 6z'].map((q,i)=>p(q,'o-sf-c'+(i+1))).join('')),
+kursor:lap(p('M20 7v17l4.3-4 2.8 6 3.6-1.7-2.8-5.9H34z','o-sf-f')),
+fajl:p('M12 2h17l9 9v23H12z','o-sf-p')+p('M29 2v9h9')+p('M16 29l6-9 5 6 3-3 4 6z','o-sf-f'),
+korzina:p('M13 10h22l-2 23H15z','o-sf-p')+p('M9 10h30M19 10V4h10v6M20 16v11M28 16v11'),
+pravila:r(10,4,28,30,4)+p('M19 4h10M16 14l2.5 2.5 4-4M27 15h6M16 25l2.5 2.5 4-4M27 26h6'),
+chelovek:o(24,11,8)+p('M9 34c0-9 6.7-13 15-13s15 4 15 13z','o-sf-p')},
+dot=o(9,9,9,'o-sf-f'),
+M={x:dot+p('M5.5 5.5l7 7M12.5 5.5l-7 7','o-sf-w'),ok:dot+p('M4.8 9.3l2.9 2.9 5.5-6','o-sf-w'),soon:o(9,9,7.9,'o-sf-dash')+p('M5.2 9.3l2.7 2.7 5-5.6'),off:dot+p('M5 9h8','o-sf-w'),
+chk:p('M3 9.5l4 4 8.5-9'),next:o(9,9,7.5,'o-sf-dash')+p('M9 5v4l2.8 1.8'),minus:p('M4 9h10')},
+mk=k=>g(18,18,M[k],'o-sf-m'),
+ar=g(20,14,p('M2 7h15M11 1.5L17 7l-6 5.5'),'o-sf-a'),
+flag=g(30,32,p('M6 3v27')+p('M7.5 4h20v15h-20z','o-sf-p')+p('M7.5 4h5v5h-5zM17.5 4h5v5h-5zM12.5 9h5v5h-5zM22.5 9h5v5h-5zM7.5 14h5v5h-5zM17.5 14h5v5h-5z','o-sf-f'),'o-sf-flag'),
+kol=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
+dr=x=>g(200,80,x,'o-sf-dr'),
+pic=x=>r(x,10,74,60,7)+o(x+20,27,6,'o-sf-q')+p(`M${x+8} 62l20-24 14 15 9-9 15 18z`,'o-sf-f'),
+no=x=>r(x,10,74,60,7,'o-sf-dash')+p(`M${x+22} 25l30 30M${x+52} 25l-30 30`),
+rows=(m,a,b)=>dr(r(20,6,160,19,5)+p('M32 15.5h90')+m+r(20,55,160,19,5)+p(a)+b),
+duo=(a,b)=>d('o-sf-duo',d('o-sf-rr',a)+d('o-sf-gg',b)),
+ln3=(w,x)=>g(220,20,x,w),
+bx=x=>r(x,2,34,16,5),sar=x=>p(`M${x} 10h14M${x+9} 5.5l5 4.5-5 4.5`),
+wn=x=>g(64,26,r(1,1,62,24,4)+p('M1 8h62M6 4.5h.1M11 4.5h.1M16 4.5h.1')+x,'o-sf-wm'),
+W={puzyri:t=>d('o-sf-talk'+(t?' o-sf-to':''),kol(5,()=>'<i></i>')+(t?'<s></s>':'')),
+polosy:()=>d('o-sf-mix',duo(ln3('o-sf-l',kol(9,i=>o(10+i*22,10,7))+o(210,10,9,'o-sf-f')+p('M207 7.6a3 3 0 1 1 4.3 2.7c-.9.5-1.3 1-1.3 2M210 15.4v.1','o-sf-w')),ln3('o-sf-l',kol(6,i=>o(10+i*22,10,7,'o-sf-f'))+kol(3,i=>o(142+i*22,10,7,'o-sf-dash'))+p('M204 2v16M205 3h12v9h-12z')))
++duo(ln3('o-sf-l',kol(4,i=>bx(3+i*60))+kol(3,i=>sar(43+i*60))),ln3('o-sf-l',bx(63)+sar(103)+bx(123)))
++duo(wn(r(12,13,30,7,3,'o-sf-q')+r(28,10,24,7,2,'o-sf-f')),wn(r(12,11,40,4,2,'o-sf-f')+r(17,17,30,6,3,'o-sf-q')))),
+'plitki-nerovno':()=>dr(r(14,8,62,30,6)+r(84,16,40,48,6)+r(132,6,52,22,6)+r(26,46,48,28,6)+r(136,36,44,38,6)),
+'plitki-rovno':()=>dr(kol(6,i=>r(14+i%3*60,8+(i>2?36:0),52,28,6))),
+nalozhenie:()=>dr(r(30,8,100,44,8)+r(82,30,90,42,8,'o-sf-q')+p('M106 35v7M106 47.5v.5')),
+rovno:()=>dr(kol(3,i=>r(24,6+i*25,152,19,6)+p(`M36 ${15.5+i*25}h${[96,70,112][i]}`))),
+'kartinki-net':()=>dr(no(18)+no(108)),
+'kartinki-est':()=>dr(pic(18)+pic(108)),
+'stroka-pusto':()=>rows(r(20,31,160,18,5,'o-sf-dash'),'M32 64.5h70',''),
+'stroka-est':()=>rows(r(20,30.5,160,19,5,'o-sf-f')+p('M32 40h108','o-sf-w'),'M32 64.5h70','')},
+AL={puzyri:'пузыри переписки один под другим',polosy:'красные и зелёные полосы по очереди','plitki-nerovno':'плитки вразнобой','plitki-rovno':'плитки ровными рядами',nalozhenie:'одно налезло на другое',rovno:'строки ровно одна под другой','kartinki-net':'пустые рамки вместо картинок','kartinki-est':'картинки на месте','stroka-pusto':'средней строки нет','stroka-est':'средняя строка на месте'},
+NZ=Object.keys(Z).join(', '),
+znak=(z,n,E)=>own(Z,z)?g(48,36,Z[z],'o-sf-z'):(E.push(n+' — значок «'+T(z)+'» не знаю: '+NZ),''),
+SH={ryad:(s,n,E)=>{const v=Math.round(nm(s.vsego)),N=v>=1?Math.min(v,30):0,G=Math.max(0,Math.min(N,Math.round(nm(s.gotovo))||0)),k=s.konec,P=O(s.puzyr),pp=T(s.podpis);
+if(!(v>=1&&v<=30))E.push(n+'.vsego — число от 1 до 30');
+else if(s.gotovo!=null&&!(nm(s.gotovo)>=0&&nm(s.gotovo)<=v))E.push(n+'.gotovo — число от 0 до '+v);
+if(k!='vopros'&&k!='flag')E.push(n+'.konec — vopros или flag');
+const no1=i=>`<i${i<G?' class="o-sf-on"':''}>${i+1}</i>`;
+return(T(P.t)?d('o-sf-say',(T(P.kto)?`<small>${e(T(P.kto))}:</small>`:'')+tt(P.t)):'')+(N?`<div class="o-sf-run" role="img" aria-label="готово ${G} из ${N}">`+kol(N-1,no1)+d('o-sf-tl',no1(N-1)+(k=='vopros'?'<b>?</b>':k=='flag'?flag:''))+'</div>':'')+(pp?`<p class="o-sf-pod${k=='flag'?' o-sf-of':''}">${tt(pp)}</p>`:'')},
+cepochka:(s,n,E)=>{const U=Ls(s.uzly).map(O);
+if(!U.length)E.push(n+'.uzly — узлы: [{z, t}], от 1 до 5');
+if(U.length>5)E.push(n+'.uzly — узлов '+U.length+', показаны первые 5');
+return d('o-sf-chain',U.slice(0,5).map((u,i)=>{if(!T(u.t))E.push(n+'.uzly['+(i+1)+'] — нет t');return d('o-sf-node'+(u.novyj?' o-sf-new':u.bleklyj?' o-sf-pale':''),znak(u.z,n+'.uzly['+(i+1)+'].z',E)+`<span>${tt(u.t)}</span>`)}).join(`<span class="o-sf-link">${ar}</span>`))},
+chislo:(s,n,E)=>{const c=T(s.chislo),pp=T(s.podpis),z=s.zapolnit,q=z==null?null:nm(z);
+if(!c||!pp)E.push(n+' — у chislo нужны chislo и podpis');
+if(q!=null&&!(q>=0&&q<=1))E.push(n+'.zapolnit — доля от 0 до 1');
+return d('o-sf-num',znak(s.z,n+'.z',E)+d('o-sf-nv',`<b>${e(c)}</b><span>${tt(pp)}</span>`+(q>=0&&q<=1?`<div class="o-sf-bar"><i style="width:${(q*100).toFixed(1)}%"></i></div>`:'')))},
+okna:(s,n,E)=>{const U=Ls(s.okna).map(O);
+if(!U.length)E.push(n+'.okna — окна: [{imya, chto}], 1 или 2');
+if(U.length>2)E.push(n+'.okna — окон '+U.length+', показаны первые 2');
+return d('o-sf-wins',U.slice(0,2).map((u,i)=>{const c=T(u.chto),t=T(u.t),m=n+'.okna['+(i+1)+']';
+if(!own(W,c))E.push(m+'.chto — «'+c+'» не знаю: '+Object.keys(W).join(', '));
+return d('o-sf-win',d('o-sf-wt','<i></i><i></i><i></i>'+(T(u.imya)?`<span>${tt(u.imya)}</span>`:''))+(own(W,c)?`<div role="img" aria-label="${AL[c]}${t?': '+e(t):''}">${W[c](t)}</div>`:'')+(t?d('o-sf-chip',tt(t)):''))}).join(''))},
+razgovor:(s,n,E)=>{const A=Ls(s.repliki).map(O),V=A.filter(v=>T(v.kto)&&T(v.t)),K=[];
+if(!V.length||V.length<A.length)E.push(n+'.repliki — у каждой реплики kto и t');
+return d('o-sf-chat',V.map(v=>{const k=T(v.kto);K.includes(k)||K.push(k);return d('o-sf-msg'+(K.indexOf(k)%2?' o-sf-rt':''),`<small>${e(k)}</small>${tt(v.t)}`)}).join(''))}},
+sh=(x,n,only)=>{const s=O(x),v=T(s.vid),E=[],h=own(SH,v)?SH[v](s,n,E):(E.push(n+' — вид «'+v+'» не знаю: '+Object.keys(SH).join(', ')),'');return(only?'':h)+E.map(ER).join('')},
+ST={budet:['plan','будет','next','soon'],sdelano:['done','уже сделано','chk','ok'],snyata:['off','снята','minus','off']},
+P=Ls(B.pary).map(O),L=P.slice(0,10),S=L.map(v=>{const k=T(O(v.reshenie).sostoyanie);return own(ST,k)?k:'budet'}),
+tile=(x,c,n,i,badge,m,E,min)=>{const miss=['t','shema','itog'].filter(k=>k=='shema'?!x.shema:!T(x[k]));
+const h=`<b class="o-sf-n">${i}</b><h3>${tt(x.t)}</h3>`,res=T(x.itog)?d('o-sf-res',mk(m)+`<span>${tt(x.itog)}</span>`):'';
+return d('o-sf-t o-sf-'+c+(min?' o-sf-min':''),d('o-sf-hd',h+(min?res:'')+badge)+(x.shema?sh(x.shema,n+'.shema',min):'')+(min?'':(T(x.pod)?`<p class="o-sf-pod">${tt(x.pod)}</p>`:'')+res)+(miss.length?ER(n+' — нет '+miss.join(', ')):'')+E)},
+pary=L.map((v,j)=>{const b=O(v.beda),x=O(v.reshenie),i=j+1,k=S[j],[c,word,bi,ri]=ST[k],raw=T(x.sostoyanie),min=L.length>5&&k!='budet';
+return`<section class="o-sf-pair${min?' o-sf-mini':''}" aria-label="Беда ${i}">`+tile(b,'bad','pary['+i+'].beda',i,'','x','',min)
++(min?'':d('o-sf-jt o-sf-j'+c,k=='budet'?g(26,26,o(13,13,11.5,'o-sf-dash o-sf-p')+p('M13 7.5v10M8.5 13.5L13 18l4.5-4.5'),'o-sf-j'):g(26,26,o(13,13,13,'o-sf-f')+p('M13 7v11M8 13.5l5 5 5-5','o-sf-w'),'o-sf-j')))
++tile(x,c,'pary['+i+'].reshenie',i,`<span class="o-sf-badge">${mk(bi)}${word}</span>`,ri,own(ST,raw)?'':ER('pary['+i+'].reshenie.sostoyanie — budet, sdelano или snyata'),min)+'</section>'}).join(''),
+V=O(B.verdikt),vt=T(V.t),vp=T(V.p),
+opn=S.filter(k=>k=='budet').length,
+N=L.length,cols=N>5?Math.ceil(N/2):N,wd=N?Math.min(15,(60-(cols-1)*2.5)/cols):0,ht=N>5?15:24,
+lp=S.map((k,i)=>{const rw=N>5&&i>=cols?1:0,n=rw?N-cols:cols,x=42-(n*wd+(n-1)*2.5)/2+(i-(rw?cols:0))*(wd+2.5),y=N>5?10+rw*18:14,cx=x+wd/2,cy=y+ht/2,u=Math.min(1,wd/13);
+return r(x.toFixed(2),y,wd.toFixed(2),ht,3,'o-sf-s'+(k=='budet'?'o':k=='sdelano'?'d':'g'))+p(k=='budet'?`M${cx.toFixed(2)} ${cy-5}v5.5M${cx.toFixed(2)} ${cy+4.5}v.5`:`M${(cx-4.5*u).toFixed(2)} ${cy}l${(3*u).toFixed(2)} 3 ${(5.5*u).toFixed(2)}-6`,k=='budet'?'o-sf-mo':'o-sf-w')}).join(''),
+top=d('o-sf-top',g(84,66,r(9,3,66,47,6,'o-sf-ls')+p('M1 55h82l-5 8H6z','o-sf-lb')+lp,'o-sf-lap',`role="img" aria-label="ноутбук: открыто ${opn}, закрыто ${N-opn}"`)
++d('o-sf-tx',(vt?`<h2 class="o-sf-h">${nw(ak(vt))}</h2>`:ER('нет verdikt.t — заголовок: verdikt:{ton, t, p}'))+(vp?`<p class="o-sf-sub o-sf-v${own(VT,V.ton)?V.ton:'vopros'}">${tt(vp)}</p>`:'')+(T(B.vopros)?`<p class="o-sf-q2"><b>Ты спросил:</b> ${tt(B.vopros)}</p>`:'')))+(own(VT,V.ton)?'':ER('verdikt.ton — da, net, sporno или vopros')),
+OA=Ls(B.ot_tebya),OT=OA.slice(0,3).map(v=>typeof v=='string'?{t:v}:O(v)),oe=OA.length>3?['ot_tebya — пунктов '+OA.length+', показаны первые 3']:[],
+EX=Object.keys(B).filter(k=>!'b tip n e reshenie verdikt vopros pary ot_tebya pochemu'.split(' ').includes(k)&&Ls(B[k]).length),
+you=OT.length?d('o-sf-you',g(30,30,p('M4 5h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H14l-7 6v-6H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z','o-sf-p')+p('M8 13.5h.1M15 13.5h.1M22 13.5h.1'),'o-sf-bb')+d('o-sf-yl',OT.map((v,j)=>{const ii=T(v.i),ik=own(IK,ii)?IK[ii]:IV.includes(ii)?ii:'',n='ot_tebya['+(j+1)+']';
+if(!T(v.t))oe.push(n+'.t — что сделать тебе');
+if(!ik)oe.push(n+'.i — значок из: '+IL);
+if(!T(v.u))oe.push(n+'.u — зачем это тебе');
+return d('o-sf-yi',ic(ik||'circle-check')+`<span>${j?'':'<em>От тебя:</em> '}${tt(v.t)}${T(v.u)?`<small>${tt(v.u)}</small>`:''}</span>`)}).join(''))):'',
+Pc=Ls(B.pochemu),
+trust=d('o-sf-trust',['Лечит причину','Не костыль','Лучше других'].map((w,i)=>{const v=Pc[i],ok=v!=null&&(typeof v!='object'||!!T(v.o));return`<span${ok?'':' class="o-sf-un"'}>${mk(ok?'ok':'off')}${w}</span>`}).join(''));
+return SFC+`<article class="o-sf">`+top+(N?'':ER('нет pary — пары беда → решение: pary:[{beda, reshenie}], от 1 до 10'))+(P.length>10?ER('pary — пар '+P.length+', показаны первые 10'):'')+pary+you+oe.map(ER).join('')+(EX.length?ER('в карточке с pary не рисуется: '+EX.join(', ')+' — убери или дай своим блоком'):'')+trust+(Pc.length==3?'':ER('pochemu — ровно три, сейчас '+Pc.length))+'</article>'}catch(x){return ER('Светофор не нарисовался: '+(x?.message??x))}},
+SFC=`<style>
+.o-sf{min-width:0;padding:16px;border-radius:20px;background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text-primary)}
+.o-sf h2,.o-sf h3,.o-sf p{margin:0}
+.o-sf svg{display:block;flex:none}
+.o-sf-i{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.o-sf-i .o-sf-p{fill:var(--surface-2)}
+.o-sf-i .o-sf-q{fill:color-mix(in srgb,currentColor 24%,var(--surface-2))}
+.o-sf-i .o-sf-f{fill:currentColor;stroke:none}
+.o-sf-i .o-sf-w{fill:none;stroke:var(--surface-2)}
+.o-sf-i .o-sf-dash{stroke-dasharray:4 3}
+.o-sf-i .o-sf-fb{fill:var(--fill-accent);stroke:none}
+.o-sf-i .o-sf-fl{fill:var(--bg-accent);stroke:none}
+.o-sf-i .o-sf-fc{fill:none;stroke:var(--text-primary);stroke-width:3.8}
+.o-sf-i .o-sf-c1,.o-sf-i .o-sf-c2,.o-sf-i .o-sf-c3,.o-sf-i .o-sf-c4,.o-sf-i .o-sf-c5,.o-sf-i .o-sf-c6{stroke:none}
+.o-sf-i .o-sf-c1{fill:var(--text-danger)}
+.o-sf-i .o-sf-c2{fill:var(--text-warning)}
+.o-sf-i .o-sf-c3{fill:var(--border-warning)}
+.o-sf-i .o-sf-c4{fill:var(--fill-success)}
+.o-sf-i .o-sf-c5{fill:var(--fill-accent)}
+.o-sf-i .o-sf-c6{fill:var(--border-accent)}
+.o-sf-top{display:flex;gap:16px;align-items:center;padding:12px 16px;border-radius:16px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.o-sf-tx{min-width:0;flex:1}
+.o-sf-lap{width:84px;height:66px;color:var(--text-primary)}
+.o-sf-lap .o-sf-ls{fill:var(--surface-1);stroke-width:3.5}
+.o-sf-lap .o-sf-lb{fill:currentColor;stroke:none}
+.o-sf-lap .o-sf-so{fill:var(--border-warning);stroke:none}
+.o-sf-lap .o-sf-sd{fill:var(--text-success);stroke:none}
+.o-sf-lap .o-sf-sg{fill:var(--text-muted);stroke:none}
+.o-sf-lap .o-sf-mo{stroke:var(--text-primary);stroke-width:2.8}
+.o-sf-h{font-size:26px;line-height:30px;font-weight:700;letter-spacing:-.4px;text-wrap:balance}
+.o-sf-h em{font-style:normal;color:var(--text-success)}
+.o-sf .o-sf-sub{margin-top:3px;font-size:17px;line-height:22px;font-weight:600}
+.o-sf-vda{color:var(--text-success)}
+.o-sf-vnet{color:var(--text-danger)}
+.o-sf-vsporno{color:var(--text-warning)}
+.o-sf-vvopros{color:var(--text-accent)}
+.o-sf .o-sf-q2{margin-top:4px;font-size:13px;line-height:17px;color:var(--text-secondary)}
+.o-sf-pair{margin-top:16px}
+.o-sf-t{--k:var(--text-danger);min-width:0;padding:11px 13px 12px}
+.o-sf-bad{padding-bottom:14px;border:1.5px solid color-mix(in srgb,var(--text-danger) 40%,transparent);border-bottom:0;border-radius:16px 16px 0 0;background:var(--bg-danger)}
+.o-sf-plan,.o-sf-done,.o-sf-off{--k:var(--text-success);padding-top:17px;border-radius:0 0 16px 16px}
+.o-sf-plan{border:2px dashed color-mix(in srgb,var(--text-success) 70%,transparent);background:color-mix(in srgb,var(--bg-success) 45%,var(--surface-2))}
+.o-sf-done{border:2.5px solid var(--text-success);background:var(--bg-success)}
+.o-sf-off{--k:var(--text-muted);border:1.5px solid var(--border-strong);background:var(--surface-1)}
+.o-sf-hd{display:flex;gap:10px;align-items:center;min-height:28px;margin-bottom:9px}
+.o-sf-n{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--k);color:var(--surface-2);font-size:15px;font-weight:700}
+.o-sf-plan .o-sf-n{border:2px dashed var(--k);background:var(--surface-2);color:var(--k)}
+.o-sf h3{flex:1;min-width:0;font-size:17px;line-height:21px;font-weight:700;text-wrap:balance}
+.o-sf-badge{display:flex;gap:6px;align-items:center;flex:none;padding:3px 12px 3px 9px;border:1.5px solid var(--k);border-radius:999px;background:var(--surface-2);color:var(--k);font-size:14px;line-height:18px;font-weight:700;white-space:nowrap}
+.o-sf-plan .o-sf-badge{border-style:dashed}
+.o-sf-done .o-sf-badge{background:var(--k);color:var(--surface-2)}
+.o-sf-badge .o-sf-m{width:16px;height:16px}
+.o-sf-m{width:18px;height:18px}
+.o-sf-res{display:flex;gap:7px;align-items:center;margin-top:8px;color:var(--k);font-size:15px;line-height:19px;font-weight:700}
+.o-sf-res span{min-width:0}
+.o-sf .o-sf-pod{margin-top:7px;font-size:13px;line-height:17px;color:var(--text-secondary)}
+.o-sf .o-er{margin-top:8px}
+.o-sf-jt{position:relative;z-index:2;height:0;color:var(--text-success)}
+.o-sf-joff{color:var(--text-muted)}
+.o-sf .o-sf-j{position:absolute;left:50%;top:-13px;width:26px;height:26px;margin-left:-13px}
+.o-sf-say{width:fit-content;max-width:100%;margin:0 0 8px auto;padding:4px 11px;border-radius:14px 14px 4px 14px;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--border-strong);font-size:14px;line-height:19px}
+.o-sf-say small{margin-right:6px;font-size:13px;color:var(--text-muted)}
+.o-sf-run{display:flex;flex-wrap:wrap;gap:5px 3px;align-items:center}
+.o-sf-run i,.o-sf-run b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.o-sf-run i{border:1.5px solid color-mix(in srgb,var(--k) 55%,transparent);background:var(--surface-2);color:var(--k)}
+.o-sf-plan .o-sf-run i,.o-sf-done .o-sf-run i{border-style:dashed}
+.o-sf-run i.o-sf-on{border:1.5px solid var(--k);background:var(--k);color:var(--surface-2)}
+.o-sf-run b{width:30px;height:30px;background:var(--k);color:var(--surface-2);font-size:17px}
+.o-sf-tl{display:flex;gap:3px;align-items:center}
+.o-sf-flag{width:28px;height:30px;color:var(--text-primary)}
+.o-sf-chain{display:flex;align-items:stretch}
+.o-sf-node{display:flex;flex:1 1 0;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-width:0;padding:7px 4px 8px;border:1.5px solid color-mix(in srgb,var(--k) 40%,transparent);border-radius:12px;background:var(--surface-2);font-size:13px;line-height:16px;font-weight:600;text-align:center}
+.o-sf-node span{min-width:0;max-width:100%}
+.o-sf-node .o-sf-z{width:48px;height:36px;color:var(--k)}
+.o-sf-new{border:2.5px solid var(--k);color:var(--k);font-weight:700}
+.o-sf-pale{border-color:var(--border-strong);color:var(--text-muted);font-weight:500}
+.o-sf-node.o-sf-pale .o-sf-z{color:var(--text-muted)}
+.o-sf-link{display:flex;flex:0 0 24px;align-items:center;justify-content:center;color:var(--k)}
+.o-sf-a{width:20px;height:14px}
+.o-sf-num{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 40%,transparent)}
+.o-sf-num .o-sf-z{width:56px;height:42px;color:var(--k)}
+.o-sf-nv{display:flex;flex:1;flex-wrap:wrap;gap:2px 10px;align-items:baseline;min-width:0}
+.o-sf-nv b{min-width:0;max-width:100%;color:var(--k);font-size:34px;line-height:38px;font-weight:700}
+.o-sf-nv span{min-width:0;font-size:14px;line-height:18px;color:var(--text-secondary)}
+.o-sf-bar{flex:1 0 100%;height:9px;margin-top:3px;overflow:hidden;border-radius:5px;background:color-mix(in srgb,var(--k) 18%,transparent)}
+.o-sf-bar i{display:block;height:100%;background:var(--k)}
+.o-sf-wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.o-sf-win{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--k) 40%,transparent);border-radius:11px;background:var(--surface-2)}
+.o-sf-wt{display:flex;gap:5px;align-items:center;padding:3px 9px;border-bottom:1px solid var(--border-strong);font-size:12px;line-height:15px;color:var(--text-secondary)}
+.o-sf-wt i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.o-sf-wt span{min-width:0;margin-left:3px}
+.o-sf-dr{width:100%;height:88px;padding:4px 0;color:var(--k)}
+.o-sf-talk{position:relative;display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding:8px 9px 9px}
+.o-sf-talk i{position:relative;width:42%;height:18px;border:1.5px solid var(--border-strong);border-radius:10px;background:var(--surface-1)}
+.o-sf-talk i::after{content:"";position:absolute;left:10px;right:28%;top:5.5px;height:4px;border-radius:2px;background:var(--border-strong)}
+.o-sf-talk i:nth-of-type(even){align-self:flex-end}
+.o-sf-talk s{position:absolute;left:50%;top:10px;bottom:6px;margin-left:-1.5px;border-left:3px dashed var(--k)}
+.o-sf-talk s::after{content:"";position:absolute;left:-8px;bottom:-5px;border:6.5px solid transparent;border-top:9px solid var(--k);border-bottom:0}
+.o-sf-chip{align-self:center;max-width:calc(100% - 16px);margin:auto 8px 8px;padding:1px 22px;border:1.5px solid var(--text-success);border-radius:8px;background:var(--bg-success);color:var(--text-success);font-size:13px;line-height:18px;font-weight:700;text-align:center}
+.o-sf-mix{display:flex;flex-direction:column;gap:6px;padding:8px 9px}
+.o-sf-duo{overflow:hidden;border-radius:8px}
+.o-sf-rr,.o-sf-gg{display:flex;align-items:center;justify-content:center;min-height:28px;padding:1px 6px}
+.o-sf-rr{background:var(--bg-danger);color:var(--text-danger)}
+.o-sf-gg{background:var(--bg-success);color:var(--text-success)}
+.o-sf .o-sf-l{width:220px;max-width:100%;height:20px;stroke-width:1.8}
+.o-sf .o-sf-wm{width:64px;height:26px;margin:2px 0;stroke-width:1.8}
+.o-sf-chat{display:flex;flex-direction:column;gap:6px}
+.o-sf-msg{align-self:flex-start;max-width:85%;padding:6px 11px;border-radius:14px 14px 14px 4px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border-strong);font-size:14px;line-height:19px}
+.o-sf-msg small{display:block;font-size:11.5px;line-height:14px;color:var(--text-muted)}
+.o-sf-rt{align-self:flex-end;border-radius:14px 14px 4px 14px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 45%,transparent)}
+.o-sf-you{display:flex;gap:12px;align-items:center;margin-top:16px;padding:11px 14px;border:2px solid var(--border-warning);border-radius:16px;background:var(--bg-warning)}
+.o-sf .o-sf-bb{width:30px;height:30px;color:var(--text-warning)}
+.o-sf-yl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;flex:1;min-width:0}
+.o-sf-yi{display:flex;gap:8px;align-items:flex-start;font-size:18px;line-height:23px;font-weight:700}
+.o-sf-yi .ti{flex:none;margin-top:3px;color:var(--text-warning)}
+.o-sf-yi>span{min-width:0}
+.o-sf-yi em{font-style:normal;color:var(--text-warning)}
+.o-sf-yi small{display:block;font-size:13px;line-height:17px;font-weight:500;color:var(--text-secondary)}
+.o-sf-trust{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;margin-top:10px;color:var(--text-success);font-size:13px;line-height:17px;font-weight:600}
+.o-sf-trust>span{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.o-sf-trust .o-sf-m{width:16px;height:16px}
+.o-sf-trust>.o-sf-un{color:var(--text-muted)}
+.o-sf-nw{white-space:nowrap}
+.o-sf-yi:only-child .ti{display:none}
+.o-sf-off .o-sf-res{color:var(--text-secondary)}
+.o-sf-plan .o-sf-of,.o-sf-done .o-sf-of,.o-sf-off .o-sf-of{color:var(--k);font-size:18px;line-height:23px;font-weight:800;text-align:center}
+.o-sf .o-sf-off .o-sf-of{color:var(--text-secondary)}
+.o-sf-done .o-sf-run,.o-sf-off .o-sf-run{justify-content:center}
+.o-sf-done .o-sf-run i,.o-sf-off .o-sf-run i{width:18px;height:18px;font-size:0}
+.o-sf-done .o-sf-run i.o-sf-on,.o-sf-off .o-sf-run i.o-sf-on{width:11px;height:11px}
+.o-sf-mini{margin-top:8px}
+.o-sf-t.o-sf-min{padding-top:8px;padding-bottom:8px}
+.o-sf-min .o-sf-hd{flex-wrap:wrap;row-gap:4px;margin:0}
+.o-sf .o-sf-min h3{flex:0 1 auto;font-size:15px;line-height:19px}
+.o-sf-min .o-sf-n{width:22px;height:22px;font-size:13px}
+.o-sf-min .o-sf-res{flex:1 1 auto;margin:0;font-size:13px;line-height:17px}
+.o-sf-min .o-sf-badge{margin-left:auto}
+@container (min-width:481px){.o-sf-min .o-sf-hd{flex-wrap:nowrap}.o-sf-min .o-sf-res{flex:1 1 0}.o-sf-plan.o-sf-min .o-sf-res .o-sf-m,.o-sf-done.o-sf-min .o-sf-res .o-sf-m,.o-sf-off.o-sf-min .o-sf-res .o-sf-m{display:none}}
+@container (max-width:480px){.o-sf{padding:10px;border-radius:16px}.o-sf-top{gap:10px;padding:10px}.o-sf-lap{width:58px;height:47px}.o-sf-h{font-size:21px;line-height:25px}.o-sf .o-sf-sub{font-size:15px;line-height:19px}.o-sf-t{padding-left:9px;padding-right:9px}.o-sf-hd{flex-wrap:wrap;row-gap:7px}.o-sf h3{flex:1 1 calc(100% - 38px);font-size:16px}.o-sf-badge{margin-left:38px}.o-sf-chain{flex-direction:column}.o-sf-node{flex:none;flex-direction:row;gap:12px;justify-content:flex-start;padding:6px 12px;font-size:14px;line-height:18px;text-align:left}.o-sf-node .o-sf-z{width:44px;height:34px}.o-sf-link{flex:none;height:16px}.o-sf-a{width:16px;height:10px;transform:rotate(90deg)}.o-sf-you{gap:9px;padding:10px}.o-sf-yi{font-size:16px;line-height:21px}}
+</style>`,
 PC=B=>{const ER=t=>d('o-er',e(t));try{
 const T=Y,O=YO,k=Math.floor(nm(B.k)),k1=k>=1?k+1:0,pst=[true,1,'1','true'].includes(B.poslednyaya),tt=T(B.t),zd=T(B.zadacha),
 LN=Ls(B.lenta).slice(0,8).map((v,i)=>{const a=Array.isArray(v)?v:v&&typeof v=='object'?[v.t,v.s]:[v,''];return{t:T(a[0]),s:T(a[1]),i:i+1}}).filter(v=>v.t),
@@ -606,7 +845,7 @@ return`<div class="o-cs" style="--c:${cl(V.length)};--r:${1+h('d')+h('plus')+h('
 shagi:B=>{const S=(B.e||[]).map(s=>[].concat(s)),h=S.some(s=>s[1]),c=cl(S.length);
 return`<div class="o-cs o-sh" style="--c:${c};--r:${2+h}">`+S.map(([t,p,m],i)=>d('o-k'+(i%c?'':' o-f'),(i?ic('arrow-right','o-ar'):'')+d('o-st',`<b class="o-c">${i+1}</b>`+(MD[m]?`<b class="o-md o-${MD[m][1]}" title="${MD[m][0]}">${MD[m][0][0]}</b>`:''))+d('o-t',e(t))+(h?d('',e(p)):''))).join('')+'</div>'},
 stroka:B=>ln(B.i||'info-circle',B.t,tn(B.ton)),
-reshenie:B=>('verdikt'in B||'sut'in B)?NR(B):(B.shema||B.pechati)?RN(B):(()=>{const L=Ls(B.luchshe).slice(0,2),
+reshenie:B=>'pary'in B?SF(B):('verdikt'in B||'sut'in B)?NR(B):(B.shema||B.pechati)?RN(B):(()=>{const L=Ls(B.luchshe).slice(0,2),
 hd=(i,t,c)=>d('o-ph '+c,`<b class="o-pi">${ic(i)}</b><span>${t}</span>`),
 lb=(i,t,x,c)=>x?d('o-ln '+c,ic(i)+`<span><b class="o-nm">${t}</b> ${tx(x)}</span>`):'',
 pr=B.pravilno?d('o-sx',tx(B.pravilno)):'',nk=B.ne_kostyl?d('o-sx',tx(B.ne_kostyl)):'',
@@ -632,7 +871,7 @@ porciya:PC
 },
 bk=B=>{const k=B.b||B.tip||Object.keys(BL).find(x=>B[x]),X={...B,b:k,e:Ls(B.b?B.e:B.e||B[k]||B.strok||B.punkty||B.stroki)};
 return d('o-bk',(X.n&&!/^(sdelano|predlagayu)$/.test(X.b)?d('o-n',e(X.n)):'')+(BL[X.b]?BL[X.b](X):d('o-er','блок «'+e(X.b)+'» не из списка')))},
-Z=ZT[D.ton],F0=YO(Ls(D.bloki).filter(Boolean)[0]),nv1=(F0.b||F0.tip)=='reshenie'&&('verdikt'in F0||'sut'in F0);
+Z=ZT[D.ton],F0=YO(Ls(D.bloki).filter(Boolean)[0]),nv1=(F0.b||F0.tip)=='reshenie'&&('verdikt'in F0||'sut'in F0||'pary'in F0);
 ot.innerHTML=`<style>
 #ot{display:grid;gap:14px;font-size:13px;line-height:18px;overflow-wrap:break-word;hyphens:manual;container-type:inline-size}
 #ot *{box-sizing:border-box}
