@@ -73,7 +73,7 @@ sk=w=>{const[f,z,m,x,c]=gm(w),kp=V.slice(0,f).filter(v=>v.po).length,lp=f-kp,lb=
 return`<div class="qs${ci<0?' np':''}${z<16?' sm':''}" data-k=${[f,z,m,x]} style="--n:${U.length};--z:${z}px;--g:${z<16?1:2}px">`+U.map(([s,i,n,t,p,q])=>`<div class="qu ${s}${q?' p':''}" title="${e(t)}">${p?`<div class=qp${x?` style="left:calc(50% + ${x}px)"`:''}>ты здесь</div>`:''}${d('c',i?ic(i):'')}${d('qm',n)}</div>`).join('')+'</div>'},
 tl=(c,i,t,n,x)=>d('qt '+c,`<small>${ic(i)}${t}</small>`+(n?`<b>${e(n)}</b>`:'')+(x?d('qx',e(x)):'')),
 pl=M.puls&&d('mc pu',d('mt',ic('activity')+`<span${zc&&' class=no'} title="${e(Z)}">${zt}</span>`)+pu()),
-PJ=ec?PE:PH.filter(v=>v.s=='da'&&!v.pr),mc=mn&&d('mc',d('mt',ic('target')+`<span${zc&&' class=no'} title="${Z?e(Z):zt}">${zt}</span>`+(VM[1]?`<b class=mn>${VM[1]}</b>`:V.length?`<b class=mn>${nz}<small>/${V.length}</small></b>`:'')+(PH.length?d('po',ic('corner-down-right')+`по ходу ${PH.length}`+(PJ.length?` · в проверку ${PJ.length}`:'')):''))+VM[0]+(V.length?sk((mr.clientWidth||28)-28)+er+d('q3',fin?tl('da','circle-check',`готово: все ${nz} частей`):(pd<0?tl('','check','пока ничего не сделано'):tl('da','check','сделано · '+NL[pd],V[pd].n,V[pd].it))+
+PJ=ec?PE:PH.filter(v=>v.s=='da'&&!v.pr),mc=mn&&d('mc',d('mt',ic('target')+`<span${zc&&' class=no'} title="${Z?e(Z):zt}">${zt}</span>`+(VM[1]===null?'':VM[1]?`<b class=mn>${VM[1]}</b>`:V.length?`<b class=mn>${nz}<small>/${V.length}</small></b>`:'')+(PH.length?d('po',ic('corner-down-right')+`по ходу ${PH.length}`+(PJ.length?` · в проверку ${PJ.length}`:'')):''))+VM[0]+(V.length?sk((mr.clientWidth||28)-28)+er+d('q3',fin?tl('da','circle-check',`готово: все ${nz} частей`):(pd<0?tl('','check','пока ничего не сделано'):tl('da','check','сделано · '+NL[pd],V[pd].n,V[pd].it))+
 (cu?cu.s=='sey'?tl('sey','circle-dot','сейчас · '+NL[ci],cu.n,sh.length?`шаг ${st+1} из ${sh.length}${sh[st].n?' — '+sh[st].n:''}`:M.seychas||cu.it):tl('zhdet','player-pause','ждёт тебя · '+NL[ci],cu.n,cu.it):cn<0?'':tl('','arrow-right','дальше · '+NL[cn],V[cn].n))+
 (nx<0?tl('','arrow-right','дальше · цель'):tl('','arrow-right','дальше · '+NL[nx],V[nx].n,V.length-nx-1?`потом ещё ${V.length-nx-1} и цель`:'потом цель'))):'')+tg(!1)),
 MS=`
@@ -344,16 +344,16 @@ if(!o)E.push('vsya — нет ostalos: сколько ещё и до чего');
 if(!L.length)E.push('vsya — нет etapy: от 1 до 6 этапов {t, k, gotovo, vsego}');
 if(L.length>6)E.push('vsya — этапов '+L.length+', показаны первые 6');
 if(R.length>L.length)E.push('vsya — в etapy пустой этап: каждый — {t, gotovo, vsego}');
-const S=L.slice(0,6).map((x,i)=>{const n=T(x.t),vs=N(x.vsego),g0=N(x.gotovo),i0=N(x.idet),g=Math.min(g0,vs),id=Math.min(i0,vs-g),nv=Math.min(N(x.novoe),vs),ny=Math.min(nv,vs-g-id),bz=!!x.bez_sroka,h='vsya — у этапа '+(i+1);
+const S=L.slice(0,6).map((x,i)=>{const n=T(x.t),vs=N(x.vsego),g0=N(x.gotovo),i0=N(x.idet===true?+(g0<vs):x.idet),g=Math.min(g0,vs),id=Math.min(i0,vs-g),nv=Math.min(N(x.novoe),vs),ny=Math.min(nv,vs-g-id),bz=!!x.bez_sroka,h='vsya — у этапа '+(i+1);
 if(!n)E.push(h+' нет t: что это за этап');
-for(const f of['gotovo','vsego','idet','novoe'])if(T(x[f])&&!/^\d+$/.test(T(x[f])))E.push(h+': '+f+' — нужно целое число, а пришло «'+T(x[f])+'»');
+for(const f of['gotovo','vsego','idet','novoe']){const v=x[f],s=T(v)||(v&&typeof v=='object'||typeof v=='boolean'&&f!='idet'?JSON.stringify(v):'');if(s&&!/^\d+$/.test(s))E.push(h+': '+f+' — нужно целое число, а пришло «'+s+'»')}
 if(!vs)E.push(h+' нет vsego: сколько всего штук, от 1');
 else if(g0>vs)E.push(h+': gotovo '+g0+' больше vsego '+vs);
 else if(g0+i0>vs)E.push(h+': gotovo + idet = '+(g0+i0)+' больше vsego '+vs);
 return{n,k:T(x.k)||n,vs,g,nv,bz,P:[['vz-d',g],['vz-i',id],[bz?'vz-p':'',vs-g-id-ny],['vz-n',ny]],c:bz?vs+' '+(T(x.ed)||pl(vs))+', срок не считали':g+' из '+vs,pc:!bz&&vs>=5?' · '+Math.floor(g*100/vs)+'%':''}}),
 C=S.filter(s=>!s.bz&&s.vs),cur=C.find(s=>s.g<s.vs)||C.at(-1),
 bar=(P,max,al)=>{const n=P.reduce((a,p)=>a+p[1],0),q=n>max;return n?`<div class="vz-r${q?' vz-q':n>(mini?30:20)?' vz-m':''}" role=img aria-label="${e(al)}">`+P.map(([c,k])=>!k?'':q?`<i class="${c}" style="flex-grow:${k}"></i>`:`<i class="${c}"></i>`.repeat(k)).join('')+'</div>':''},
-er=E.map(x=>d(ec,e(x))).join(''),sch=!E.length&&cur?cur.g+' из '+cur.vs:'';
+er=E.map(x=>d(ec,e(x))).join(''),sch=!E.length&&cur?cur.vs>1?cur.g+' из '+cur.vs:null:'';
 if(mini)return[CSS+d('vz vz-mini',d('vz-h',d('vz-t','Вся задача')+(o?`<b class="vz-o">${nb(o)}</b>`:''))+bar(S.flatMap(s=>s.P),60,S.map(s=>s.k+' '+s.c).join(', '))
 +(S.length?d('vz-l',S.map(s=>e(s.k)+' '+(s==cur?`<b>${nb(s.c)}</b>`:nb(s.c))+(s.nv?` <em>+${s.nv} добавилось</em>`:'')).join(' · ')):'')+er),sch];
 return[CSS+d('vz',(t?d('vz-t',e(t)):'')+(o?d('vz-o',nb(o)):'')+S.map((s,i)=>d('vz-s',d('vz-h',d('vz-nm',i+1+'. '+e(s.n))+`<b>${nb(s.c+s.pc)}</b>`)+bar(s.P,40,s.c)+(s.nv?d('vz-a','+'+s.nv+' добавилось'):''))).join('')+(z?d('vz-z',nb(z)):'')+er),sch]};
