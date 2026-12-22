@@ -59,11 +59,12 @@ ot=o?d('ot',ln('user','от тебя')+sw+d('ch',e(o.chto||o.tekst||o.vopros))+p
 (P?/^\s*(\.?\/|~\/|(sh|bash|zsh|npm|npx|node|python3?|git|gh|cd|brew|curl|make|open|cp|mv|rm)\s)/.test(P)?d('er','Это команда: её кладут в zapustit, не в kopirovat'):d('kop',d('fr',e(P))+bt('kop','corner-down-left','В поле ввода',P)+ln('arrow-right',KD&&(/этот чат/i.test(KD)?'встанет в поле ввода — отправь Enter':'встанет в поле ввода; '+KD+' — здесь ⌘A ⌘X, там ⌘V'))):'')+KB.map(k=>tk(k)?bt('kn','',tk(k),k.prompt||!KB[1]&&o.prompt||tk(k)):d('er','knopka без надписи')).join('')+dl):d('ot da',d('ch',ic('circle-check')+' От тебя ничего')+dl);
 const PY=M.priyomka,PV=[['rabotaet','Работает'],['nravitsya','Нравится'],['novyj','Глазами нового'],['luchshe','Лучше, чем просили'],['slaboe','Слабое место'],['kostyl','Не костыль'],['vezde','Везде'],['ne_proveril','Не проверял']].map(([k,t])=>[k,t,String(PY?.[k]??'').trim()]),PM=PV.filter(x=>x[0]!='ne_proveril'&&!x[2]).map(x=>x[1]).join(', '),
 pk=PY?d('pk',ln('clipboard-check','Моя приёмка')+PV.filter(x=>x[2]).map(([k,t,v])=>d('pq'+(k=='slaboe'?' sl':''),`<b>${t}</b><span>${e(v)}</span>`)).join('')+(PM?d('er','в приёмке нет: '+PM):'')):SM&&!NC?d('er','нет приёмки: что сам проверил, нравится ли, слабое место, не костыль, везде, глазами нового, лучше, чем просили (поле priyomka)'):'';
+const VZ=M.vsya&&!M.puls?VsyaZadacha(M.vsya,0,'er'):['',''],VM=M.vsya&&M.mini&&!M.puls?VsyaZadacha(M.vsya,1,'er'):['',''];
 const mn=M.mini,zc=Z?'':' no',zt=Z?e(Z):'Задача Яна не записана — поле zadacha',
 tg=x=>`<button class=tg data-a=m aria-expanded=${x}>${x?'Свернуть':'Весь маршрут'}${ic('chevron-'+(x?'up':'down'))}</button>`,
 ec=PE.length&&(V.every(v=>v.s=='da')||V.some(v=>!v.po&&v.s=='da'&&/^\s*проверено/i.test(v.n))),
 er=(nS>1?d('er',`вех «делаю»: ${nS} — оставь одну`):'')+(ec?d('er','по ходу не проверено: '+PE.map(v=>`«${e(v.n)}»`).join(', ')+' — проверь и впиши, чем проверено (pr)'):''),
-F=d('zh',ln('target','задача')+d('zd'+zc,zt)+ln('corner-down-right',M.podzadacha&&'подзадача: '+M.podzadacha)+(M.blizko||M.zeleno!=null?d('ln bl',(M.zeleno==null?'':`<span class="zn ${M.zeleno?'da':'no'}">${ic(M.zeleno?'check':'x')}</span>`)+`<span>${e(M.blizko)}</span>`):'')+(PH.length?ln('clipboard-list',`в проверку: ${V.length-PH.length} по плану · ${PH.length} по ходу, проверено ${PH.length-PE.length}`):''))+(BY.length?d('bs',BY.slice(0,2).map(([b,s])=>`<span>было</span><span>${e(b)}</span><span>стало</span><span>${e(s)}</span>`).join('')):'')+er+(V.length?d('pt',`<svg class=sv></svg>`+V.map(nd).join('')):'')+ln('tool',M.seychas&&'сейчас: '+M.seychas),
+F=d('zh',ln('target','задача')+d('zd'+zc,zt)+ln('corner-down-right',M.podzadacha&&'подзадача: '+M.podzadacha)+(M.blizko||M.zeleno!=null?d('ln bl',(M.zeleno==null?'':`<span class="zn ${M.zeleno?'da':'no'}">${ic(M.zeleno?'check':'x')}</span>`)+`<span>${e(M.blizko)}</span>`):'')+(PH.length?ln('clipboard-list',`в проверку: ${V.length-PH.length} по плану · ${PH.length} по ходу, проверено ${PH.length-PE.length}`):''))+(BY.length?d('bs',BY.slice(0,2).map(([b,s])=>`<span>было</span><span>${e(b)}</span><span>стало</span><span>${e(s)}</span>`).join('')):'')+er+VZ[0]+(V.length?d('pt',`<svg class=sv></svg>`+V.map(nd).join('')):'')+ln('tool',M.seychas&&'сейчас: '+M.seychas),
 ci=vs?V.indexOf(vs):V.findIndex(v=>v.s=='zhdet'),cu=V[ci],nz=V.filter(v=>v.s=='da').length,fin=V.length>0&&nz==V.length,cn=ci<0?V.findIndex(v=>!v.s):ci,
 pd=V.findLastIndex((v,i)=>v.s=='da'&&i<(cn<0?V.length:cn)),nx=V.findIndex((v,i)=>!v.s&&i>cn),r=V.findIndex(v=>v.s!='da'),fa=(r<0?V.length:r)-1,
 gm=w=>{const f=w&&fa>1&&w/(V.length+2)<26?fa:0,s=f&&f-1,c=w?w/(V.length+2-s):99,h=(ci+1-s+.5)*c;
@@ -72,7 +73,7 @@ sk=w=>{const[f,z,m,x,c]=gm(w),kp=V.slice(0,f).filter(v=>v.po).length,lp=f-kp,lb=
 return`<div class="qs${ci<0?' np':''}${z<16?' sm':''}" data-k=${[f,z,m,x]} style="--n:${U.length};--z:${z}px;--g:${z<16?1:2}px">`+U.map(([s,i,n,t,p,q])=>`<div class="qu ${s}${q?' p':''}" title="${e(t)}">${p?`<div class=qp${x?` style="left:calc(50% + ${x}px)"`:''}>ты здесь</div>`:''}${d('c',i?ic(i):'')}${d('qm',n)}</div>`).join('')+'</div>'},
 tl=(c,i,t,n,x)=>d('qt '+c,`<small>${ic(i)}${t}</small>`+(n?`<b>${e(n)}</b>`:'')+(x?d('qx',e(x)):'')),
 pl=M.puls&&d('mc pu',d('mt',ic('activity')+`<span${zc&&' class=no'} title="${e(Z)}">${zt}</span>`)+pu()),
-PJ=ec?PE:PH.filter(v=>v.s=='da'&&!v.pr),mc=mn&&d('mc',d('mt',ic('target')+`<span${zc&&' class=no'} title="${Z?e(Z):zt}">${zt}</span>`+(V.length?`<b class=mn>${nz}<small>/${V.length}</small></b>`:'')+(PH.length?d('po',ic('corner-down-right')+`по ходу ${PH.length}`+(PJ.length?` · в проверку ${PJ.length}`:'')):''))+(V.length?sk((mr.clientWidth||28)-28)+er+d('q3',fin?tl('da','circle-check',`готово: все ${nz} частей`):(pd<0?tl('','check','пока ничего не сделано'):tl('da','check','сделано · '+NL[pd],V[pd].n,V[pd].it))+
+PJ=ec?PE:PH.filter(v=>v.s=='da'&&!v.pr),mc=mn&&d('mc',d('mt',ic('target')+`<span${zc&&' class=no'} title="${Z?e(Z):zt}">${zt}</span>`+(VM[1]?`<b class=mn>${VM[1]}</b>`:V.length?`<b class=mn>${nz}<small>/${V.length}</small></b>`:'')+(PH.length?d('po',ic('corner-down-right')+`по ходу ${PH.length}`+(PJ.length?` · в проверку ${PJ.length}`:'')):''))+VM[0]+(V.length?sk((mr.clientWidth||28)-28)+er+d('q3',fin?tl('da','circle-check',`готово: все ${nz} частей`):(pd<0?tl('','check','пока ничего не сделано'):tl('da','check','сделано · '+NL[pd],V[pd].n,V[pd].it))+
 (cu?cu.s=='sey'?tl('sey','circle-dot','сейчас · '+NL[ci],cu.n,sh.length?`шаг ${st+1} из ${sh.length}${sh[st].n?' — '+sh[st].n:''}`:M.seychas||cu.it):tl('zhdet','player-pause','ждёт тебя · '+NL[ci],cu.n,cu.it):cn<0?'':tl('','arrow-right','дальше · '+NL[cn],V[cn].n))+
 (nx<0?tl('','arrow-right','дальше · цель'):tl('','arrow-right','дальше · '+NL[nx],V[nx].n,V.length-nx-1?`потом ещё ${V.length-nx-1} и цель`:'потом цель'))):'')+tg(!1)),
 MS=`
@@ -303,6 +304,59 @@ const t=b.dataset.t,fin=(x,v)=>{b.classList.add('ok');b.lastChild.textContent=x;
 if(window.sendPrompt){setTimeout(()=>sendPrompt(t),300);return fin('Нажато ✓ — не дошло? Нажми ещё раз')}
 vy(b,t,fin)};
 lay();D.fonts?.ready.then(lay);const ro=window.ResizeObserver&&new ResizeObserver(lay);A('.pt,.mc').forEach(x=>ro?.observe(x));Marshrut.lay=lay}catch(x){const m=c||document.getElementById('mr');if(m)m.innerHTML='<p style="color:var(--text-danger);font-size:14px">Виджет маршрута не нарисовался: '+String(x?.message??x).replace(/[<&]/g,'')+'. Скажи чату «виджет не нарисовался» — он перерисует.</p>'}};
+window.VsyaZadacha=(v,mini,ec)=>{const e=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),d=(c,x)=>`<div class="${c}">${x}</div>`,
+T=x=>typeof x=='string'||typeof x=='number'?String(x).trim():'',N=x=>Math.max(0,Math.floor(+T(x).replace(/\s/g,'').replace(',','.'))||0),
+nb=s=>e(s).replace(/([≈~])\s+/g,'$1\u00a0').replace(/ из (?=\d)/g,'\u00a0из\u00a0').replace(/(\d)\s+(?=[а-яё])/gi,'$1\u00a0'),
+pl=n=>n%100>10&&n%100<20?'шагов':n%10==1?'шаг':n%10>1&&n%10<5?'шага':'шагов',
+w=v&&typeof v=='object'?v:{},t=T(w.t),o=T(w.ostalos),net=T(w.net),z=T(w.note),R=[].concat(w.etapy??[]),L=R.filter(x=>x&&typeof x=='object'),E=[],
+CSS=`<style>
+.vz{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;padding:12px 14px;border:2px solid var(--border-accent);border-radius:14px;background:var(--surface-2);color:var(--text-primary);line-height:18px;text-align:left;overflow-wrap:anywhere}
+.vz>*{min-width:0}
+.vz-t{font-size:15px;line-height:20px;font-weight:700}
+.vz-o{font-size:16px;line-height:21px;font-weight:700;color:var(--text-accent)}
+.vz-s{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.vz-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:13.5px}
+.vz-h>div{flex:1 1 150px;min-width:0}
+.vz-h>b{max-width:100%;margin-left:auto;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.vz-r{display:flex;gap:3px;height:11px;min-width:0}
+.vz-r i{flex:1 1 0;min-width:0;border-radius:3px;background:var(--border-strong)}
+.vz-r.vz-m{gap:1px}
+.vz-r.vz-q{gap:1px}
+.vz-r.vz-q i{min-width:3px;border-radius:2px}
+.vz-r .vz-d{background:var(--fill-success)}
+.vz-r .vz-i{background:var(--fill-accent)}
+.vz-r .vz-n{background:var(--border-warning)}
+.vz-r .vz-p{background:none;border:1px dashed var(--border-strong)}
+.vz-a{font-size:12px;line-height:15px;font-weight:600;text-align:right;color:var(--text-warning)}
+.vz-l{font-size:13px}
+.vz-l b{font-weight:700}
+.vz-l em{font-style:normal;font-weight:600;color:var(--text-warning)}
+.vz-z{font-size:12.5px;line-height:17px;color:var(--text-muted)}
+.vz-net{font-size:13px;line-height:18px;overflow-wrap:anywhere;color:var(--text-muted)}
+.mc>.vz,.mc>.vz-net{grid-column:1/-1}
+.vz.vz-mini{gap:7px;padding:10px 12px}
+.vz-mini .vz-h>div{flex:1 1 auto}
+.vz-mini .vz-o{font-size:15px}
+</style>`;
+if(net)return[CSS+d('vz-net','Вся задача: объём не посчитан — '+e(net)),''];
+if(!t)E.push('vsya — нет t: «Вся задача: что делаем»');
+if(!o)E.push('vsya — нет ostalos: сколько ещё и до чего');
+if(!L.length)E.push('vsya — нет etapy: от 1 до 6 этапов {t, k, gotovo, vsego}');
+if(L.length>6)E.push('vsya — этапов '+L.length+', показаны первые 6');
+if(R.length>L.length)E.push('vsya — в etapy пустой этап: каждый — {t, gotovo, vsego}');
+const S=L.slice(0,6).map((x,i)=>{const n=T(x.t),vs=N(x.vsego),g0=N(x.gotovo),i0=N(x.idet),g=Math.min(g0,vs),id=Math.min(i0,vs-g),nv=Math.min(N(x.novoe),vs),ny=Math.min(nv,vs-g-id),bz=!!x.bez_sroka,h='vsya — у этапа '+(i+1);
+if(!n)E.push(h+' нет t: что это за этап');
+for(const f of['gotovo','vsego','idet','novoe'])if(T(x[f])&&!/^\d+$/.test(T(x[f])))E.push(h+': '+f+' — нужно целое число, а пришло «'+T(x[f])+'»');
+if(!vs)E.push(h+' нет vsego: сколько всего штук, от 1');
+else if(g0>vs)E.push(h+': gotovo '+g0+' больше vsego '+vs);
+else if(g0+i0>vs)E.push(h+': gotovo + idet = '+(g0+i0)+' больше vsego '+vs);
+return{n,k:T(x.k)||n,vs,g,nv,bz,P:[['vz-d',g],['vz-i',id],[bz?'vz-p':'',vs-g-id-ny],['vz-n',ny]],c:bz?vs+' '+(T(x.ed)||pl(vs))+', срок не считали':g+' из '+vs,pc:!bz&&vs>=5?' · '+Math.floor(g*100/vs)+'%':''}}),
+C=S.filter(s=>!s.bz&&s.vs),cur=C.find(s=>s.g<s.vs)||C.at(-1),
+bar=(P,max,al)=>{const n=P.reduce((a,p)=>a+p[1],0),q=n>max;return n?`<div class="vz-r${q?' vz-q':n>(mini?30:20)?' vz-m':''}" role=img aria-label="${e(al)}">`+P.map(([c,k])=>!k?'':q?`<i class="${c}" style="flex-grow:${k}"></i>`:`<i class="${c}"></i>`.repeat(k)).join('')+'</div>':''},
+er=E.map(x=>d(ec,e(x))).join(''),sch=!E.length&&cur?cur.g+' из '+cur.vs:'';
+if(mini)return[CSS+d('vz vz-mini',d('vz-h',d('vz-t','Вся задача')+(o?`<b class="vz-o">${nb(o)}</b>`:''))+bar(S.flatMap(s=>s.P),60,S.map(s=>s.k+' '+s.c).join(', '))
++(S.length?d('vz-l',S.map(s=>e(s.k)+' '+(s==cur?`<b>${nb(s.c)}</b>`:nb(s.c))+(s.nv?` <em>+${s.nv} добавилось</em>`:'')).join(' · ')):'')+er),sch];
+return[CSS+d('vz',(t?d('vz-t',e(t)):'')+(o?d('vz-o',nb(o)):'')+S.map((s,i)=>d('vz-s',d('vz-h',d('vz-nm',i+1+'. '+e(s.n))+`<b>${nb(s.c+s.pc)}</b>`)+bar(s.P,40,s.c)+(s.nv?d('vz-a','+'+s.nv+' добавилось'):''))).join('')+(z?d('vz-z',nb(z)):'')+er),sch]};
 window.Vybor=V=>{try{
 const D=document,vb=D.getElementById('vb'),Q=s=>vb.querySelector(s),A=s=>[...vb.querySelectorAll(s)],Ls=a=>[].concat(a??[]).filter(x=>x!=null&&x!==''),Vs=Ls(V.voprosy).map(v=>({...v,varianty:Ls(v.varianty)})),S=Vs.map(()=>[]),
 e=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),
@@ -831,7 +885,7 @@ dl=pst?d('o-sj-p o-pc-gr o-pc-fin',av+d('o-sj-pb','<p>Все порции гот
 :(VR||tx?d('o-sj-d',(VR?DL?d('o-pc-vt',`<b>${e(VR)}</b><small>${e(DL)}</small>`):`<b>${e(VR)}</b>`:'')+(tx?`<span>${tx}</span>`:'')):'')
 +(PN.length?'':ER('нет dalshe.punkty — что сделаю дальше, от 1 до 3 пунктов'))+(PO?'':ER('нет dalshe.poluchish — что получит Ян: «сразу видно, какие заказы перепроверить»'))
 +(VR?'':ER('нет dalshe.vremya — к какому часу покажу следующую порцию: «09:00»')));
-return`<article class="o-sj">`+hd+(k>=1?'':ER('нет k — номер готовой порции: k:1'))+lb(zd?`Порции задачи «${zd}»: где мы`:'Порции задачи: где мы')+cv
+return`<article class="o-sj">`+hd+(k>=1?'':ER('нет k — номер готовой порции: k:1'))+(B.vsya?VsyaZadacha(B.vsya,0,'o-er')[0]:lb(zd?`Порции задачи «${zd}»: где мы`:'Порции задачи: где мы')+cv)
 +lb(k>=1?'Сделано в порции '+k:'Сделано в порции')+sd+dl+'</article>'}catch(x){return ER('Ответ «Порция» не нарисовался: '+(x?.message??x))}},
 RN=B=>{const ER=t=>d('o-er',e(t));try{
 const O=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},T=v=>typeof v=='string'||typeof v=='number'?String(v).trim():'',
