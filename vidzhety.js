@@ -60,6 +60,21 @@ ot=o?d('ot',ln('user','от тебя')+sw+d('ch',e(o.chto||o.tekst||o.vopros))+p
 const PY=M.priyomka,PV=[['rabotaet','Работает'],['nravitsya','Нравится'],['novyj','Глазами нового'],['luchshe','Лучше, чем просили'],['slaboe','Слабое место'],['kostyl','Не костыль'],['vezde','Везде'],['ne_proveril','Не проверял']].map(([k,t])=>[k,t,String(PY?.[k]??'').trim()]),PM=PV.filter(x=>x[0]!='ne_proveril'&&!x[2]).map(x=>x[1]).join(', '),
 pk=PY?d('pk',ln('clipboard-check','Моя приёмка')+PV.filter(x=>x[2]).map(([k,t,v])=>d('pq'+(k=='slaboe'?' sl':''),`<b>${t}</b><span>${e(v)}</span>`)).join('')+(PM?d('er','в приёмке нет: '+PM):'')):SM&&!NC?d('er','нет приёмки: что сам проверил, нравится ли, слабое место, не костыль, везде, глазами нового, лучше, чем просили (поле priyomka)'):'';
 const VZ=M.vsya&&!M.puls?VsyaZadacha(M.vsya,0,'er'):['',''],VM=M.vsya&&M.mini&&!M.puls?VsyaZadacha(M.vsya,1,'er'):['',''];
+const SZ=M.szhatie&&typeof M.szhatie=='object'?M.szhatie:0,sz=(()=>{const cf=x=>/^\d+$/.test(String(x??''));if(!SZ||!SZ.ne&&!(cf(SZ.iz)&&cf(SZ.n)))return'';const n=x=>Math.max(0,Math.floor(+x)||0),iz=n(SZ.iz),k=Math.min(n(SZ.n),iz),v=String(SZ.v??'').trim(),r=n(SZ.raz),NT=Ls(SZ.net),y=SZ.ne||k<iz,os=Math.max(iz-k,NT.length)-Math.min(3,NT.length),w=k<iz?(iz%10==1&&iz%100!=11?'сообщения':'сообщений')+' записано':iz%10==1&&iz%100!=11?'сообщение записано':iz%10>1&&iz%10<5&&(iz%100<12||iz%100>14)?'сообщения записаны':'сообщений записаны',t=v?/^\d/.test(v)&&!/\sв\s/.test(v)?'в '+v:v:'сам';
+return`<div class="sz${y?' sz-y':''}" role=status><b class=szi>${ic(y?'alert-triangle':'check')}</b><div class=szt><b>${SZ.ne?'Контекст собран, сверить не вышло':y?'Контекст собран, записано не всё':'Контекст собран'}</b><span>Чат сжался ${r>1?r+(r%10>1&&r%10<5&&(r%100<12||r%100>14)?' раза':' раз')+', последний '+e(t):e(t)}, работает дальше</span></div><div class=szn>${SZ.ne?'<span>твои слова сохранены отдельно</span>':iz?`<b>${k} из ${iz}</b><span>${w}</span>`:'<span>новых поручений не было</span>'}</div>${y&&NT.length?`<div class=szw>${NT.slice(0,3).map(x=>`<span>Не нашёл: «${e(x)}»</span>`).join('')}${os?`<span>и ещё ${os}</span>`:''}</div>`:''}</div>`})(),
+SC=sz?`
+.sz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;border-radius:12px;background:var(--text-success);color:var(--surface-2);line-height:1.3}
+.sz *{min-width:0;overflow-wrap:anywhere}
+.szi{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:20px;background:var(--surface-2);color:var(--text-success)}
+.szt{flex:1 1 170px;display:grid;gap:1px}
+.szt b{font-size:18px;font-weight:600}
+.szt span{font-size:13.5px}
+.szn{flex:0 1 auto;margin-left:auto;display:grid;text-align:right}
+.szn b{font-size:23px;line-height:26px;font-weight:600;white-space:nowrap}
+.szn span{font-size:12.5px}
+.szw{flex:1 0 100%;display:grid;gap:3px;padding-top:7px;border-top:1px solid var(--border-warning);font-size:14px}
+.sz.sz-y{background:var(--bg-warning);color:var(--text-warning);box-shadow:inset 0 0 0 1.5px var(--border-warning)}
+.sz-y .szi{background:var(--text-warning);color:var(--bg-warning)}`:'';
 const mn=M.mini,zc=Z?'':' no',zt=Z?e(Z):'Задача Яна не записана — поле zadacha',
 tg=x=>`<button class=tg data-a=m aria-expanded=${x}>${x?'Свернуть':'Весь маршрут'}${ic('chevron-'+(x?'up':'down'))}</button>`,
 ec=PE.length&&(V.every(v=>v.s=='da')||V.some(v=>!v.po&&v.s=='da'&&/^\s*проверено/i.test(v.n))),
@@ -283,8 +298,8 @@ ${['da:success','sey:accent','zhdet:warning'].map(x=>{const[k,t]=x.split(':');re
 @container (max-width:380px){.pq{grid-template-columns:minmax(0,1fr)}.pq+.pq{margin-top:3px}}
 .fv{display:none;gap:20px}
 .mo .fv{display:grid}
-.mo .mc{display:none}${mn&&!M.puls?MS:''}${PH.length?PS:''}${M.puls?PZ:''}
-</style>`+(pl?pl+pk+(o?ot:''):mn?mc+(o?d('fv',F)+pk+ot:pk?d('fv',F)+pk+d('fv',ot):d('fv',F+ot))+d('fv',tg(!0)):F+pk+ot);
+.mo .mc{display:none}${mn&&!M.puls?MS:''}${PH.length?PS:''}${M.puls?PZ:''}${SC}
+</style>`+(pl?pl+pk+(o?ot:''):mn?mc+(o?d('fv',F)+pk+ot:pk?d('fv',F)+pk+d('fv',ot):d('fv',F+ot))+d('fv',tg(!0)):F+pk+ot)+sz;
 const qy=()=>{const s=Q('.qs'),w=s?.clientWidth;if(w&&gm(w).slice(0,4)+''!=s.dataset.k)s.outerHTML=sk(w)},
 lay=()=>{qy();const box=Q('.pt');if(!box||!box.clientWidth)return;
 const U=A('.u',box),k=Math.min(3,U.length,~~((box.clientWidth-28)/150)||1);
