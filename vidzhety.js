@@ -475,6 +475,75 @@ pole.oncopy=()=>{const k=Q('#vb-kop');k&&fin(k,'Скопировано ✓');pod
 pole.oninput=()=>{pv=pole.value.trim()!=sobrat();zan.style.display=pv?'inline-flex':'none';sbros();vys()};
 window.ResizeObserver&&new ResizeObserver(([z])=>{const w=Math.round(z.contentRect.width);if(w!=w0){w0=w;requestAnimationFrame(vys)}}).observe(vb);
 pokazat()}catch(x){const c=document.getElementById('vb');if(c)c.innerHTML='<p style="color:var(--text-danger);font-size:14px">Виджет выбора не нарисовался: '+String(x?.message??x).replace(/[<&]/g,'')+'. Скажи чату «виджет не нарисовался» — он перерисует.</p>'}};
+window.Proverki=P=>{try{
+const D=document,pr=D.getElementById('pr'),Ls=a=>[].concat(a??[]).filter(x=>x!=null&&x!==''),T=s=>String(s??'').trim(),
+e=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),
+d=(c,x,a='')=>`<div class="${c}"${a}>${x}</div>`,
+G=[['nado','Обязательно','chem','чем проверяем'],['sovet','Советую','chem','чем проверяем'],['mozhno','Можно не делать','pochemu','почему можно не делать']],
+R=G.flatMap(([g,,f,z])=>Ls(P[g]).map(x=>({g,f,z,chto:T(x.chto),pod:T(x[f]),min:x.min,on:g!='mozhno'}))),
+E=R.flatMap((r,i)=>{const h=`Строка ${i+1}${r.chto?` «${r.chto}»`:''}: нет `;return[!r.chto&&h+'chto — что проверяем',!r.pod&&h+r.f+' — '+r.z,!(Number.isInteger(r.min)&&r.min>=1)&&h+'min — целое число минут, от 1'].filter(Boolean)}),
+ne=Ls(P.nado).length?'':T(P.ne_nado),pc=T(P.porciya),zg=T(P.zag),
+pl=(n,a,b,c)=>n%100>10&&n%100<15?c:n%10==1?a:n%10>1&&n%10<5?b:c;
+if(!R.length)E.push('Нет ни одной проверки — заполни nado, sovet или mozhno');
+if(R.length>9)E.push(`Проверок ${R.length} — сократи до 9`);
+if(!Ls(P.nado).length&&!ne)E.push('nado пуст — напиши ne_nado: почему обязательного нет');
+const row=(r,i)=>`<button type="button" class="pr-r" role="checkbox" aria-checked="${r.on}"${r.g=='nado'?' aria-disabled="true"':''} data-i="${i}"><span class="pr-n">${i+1}</span><span class="pr-g" aria-hidden="true"></span><span class="pr-t"><span class="pr-c">${e(r.chto)}</span><span class="pr-p">${e(r.pod)}</span></span><span class="pr-m">${r.min} мин</span></button>`+(r.g=='nado'?d('pr-h','',' role="status"'):''),
+sec=([g,t])=>{const x=R.map((r,i)=>r.g==g?row(r,i):'').join(''),h=t+(g=='nado'&&T(P.opasno)?': '+T(P.opasno):'');return x?d('pr-s pr-'+g,d('pr-z',e(h))+x,` role="group" aria-label="${e(h)}"`):''};
+pr.innerHTML=`<style>
+#pr{font-size:13px;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+#pr *{box-sizing:border-box}
+.pr-k,.pr-s{display:grid;grid-template-columns:minmax(0,1fr)}
+.pr-k{gap:14px;padding:16px 16px 14px;border:.5px solid var(--border-strong);border-radius:16px;background:var(--surface-2);color:var(--text-primary)}
+.pr-zag{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:var(--text-primary)}
+.pr-ne{font-size:12.5px;color:var(--text-secondary)}
+.pr-er{padding:10px 12px;border-radius:var(--radius,8px);background:var(--bg-danger);color:var(--text-danger);font-weight:500}
+.pr-z{padding-bottom:7px;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.pr-sovet .pr-z{color:var(--text-success)}
+.pr-mozhno .pr-z{color:var(--text-muted)}
+.pr-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:10px 22px minmax(0,1fr) auto;align-items:center;column-gap:8px;min-height:48px;padding:7px 0;border-top:.5px solid color-mix(in srgb,var(--border-strong) 55%,transparent)}
+.pr-r[aria-disabled=true]{cursor:default}
+.pr-r:focus-visible,.pr-b:focus-visible{outline:2px solid var(--text-accent);outline-offset:2px}
+.pr-n{font-size:11px;text-align:right;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.pr-g{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--border-stronger,var(--text-muted));border-radius:6px}
+.pr-r[aria-checked=true] .pr-g{background:var(--fill-success);border-color:var(--fill-success)}
+.pr-r[aria-checked=true] .pr-g::after{content:'';width:6px;height:11px;border:solid var(--on-success);border-width:0 2.5px 2.5px 0;transform:translateY(-1.5px) rotate(45deg)}
+.pr-r[aria-disabled=true] .pr-g{background:var(--text-secondary);border-color:var(--text-secondary)}
+.pr-r[aria-disabled=true] .pr-g::after{border-color:var(--surface-2)}
+.pr-t{display:grid;min-width:0;margin-left:4px}
+.pr-c{font-size:14px;line-height:1.35}
+.pr-p,.pr-m{font-size:12.5px;line-height:1.35;color:var(--text-muted)}
+.pr-m{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr-h{padding:0 0 8px 52px;font-size:12.5px;color:var(--text-warning)}
+.pr-h:empty{display:none}
+.pr-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.pr-i{flex:1 1 150px;min-width:0;font-size:14px}
+.pr-i b{font-weight:600}
+.pr-v{font-size:12.5px;color:var(--text-muted)}
+.pr-b{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:6px 20px;border:1.5px solid var(--fill-success);border-radius:var(--radius,8px);background:var(--fill-success);color:var(--on-success);font-size:15px;font-weight:600;text-align:center}
+.pr-b.pr-da{background:var(--bg-success);border-color:var(--text-success);color:var(--text-success)}
+.pr-rn{width:100%;resize:none;overflow:hidden;padding:10px 12px;border:.5px solid var(--border-strong);border-radius:var(--radius,8px);background:var(--surface-1);color:var(--text-primary);font:13px/1.45 var(--font-mono,monospace)}
+</style>`+d('pr-k',`<h2 class="pr-zag">${e((pc?`Порция ${pc} — проверки`:'Проверки')+(zg?'. '+zg:''))}</h2>`+
+(E.length?E.map(x=>d('pr-er',e(x),' role="alert"')).join(''):(ne?d('pr-ne',e('Обязательного нет: '+ne)):'')+G.map(sec).join('')+
+d('pr-f',d('pr-i','',' aria-live="polite"')+'<button type="button" class="pr-b">Проверяй так</button>')));
+if(E.length)return;
+const b=pr.querySelector('.pr-b'),st=()=>{const on=[],off=[],no=[];let m=0;R.forEach((r,i)=>{if(r.on){on.push(i+1);m+=r.min}else{off.push(r.chto);no.push(i+1)}});return{on,off,no,m}},
+itog=()=>{const{off,m}=st(),n=off.length,N=off.map(c=>/[а-яё]/i.test(c)&&!c.includes('«')?`«${c}»`:c),l=n>1?N.slice(0,-1).join(', ')+' и '+N[n-1]:N[0]||'';
+pr.querySelector('.pr-i').innerHTML=`<b>${m} ${pl(m,'минута','минуты','минут')}</b>`+(n?e(', без '+(n>3||l.length>40?n+' '+(n%10==1&&n%100!=11?'проверки':'проверок'):l)):'')+(P.vmeste&&m?d('pr-v','часть идёт одновременно, ждать меньше'):'')};
+let ps=0,K={i:-1,t:0},rn;
+const fin=t=>{b.classList.add('pr-da');b.textContent=t},
+sbros=()=>{ps=0;b.classList.remove('pr-da');b.textContent='Проверяй так';rn?.remove();rn=null};
+pr.onclick=ev=>{const x=ev.target.closest('button');if(!x)return;
+if(x==b){if(Date.now()-ps<1500)return;ps=Date.now();
+const{on,no,m}=st(),t=`Проверяй так: ${on.join(', ')||'ничего'} (${m} мин)`+(no.length?'. Не проверяй: '+no.join(', '):'');
+if(window.sendPrompt){setTimeout(()=>window.sendPrompt(t),300);return fin('В поле ввода, нажми Enter')}
+if(!rn){rn=D.createElement('textarea');rn.className='pr-rn';rn.readOnly=1;rn.setAttribute('aria-label','Строка ответа');rn.oncopy=()=>fin('Скопировано ✓ — вставь в чат (⌘V)');b.parentNode.after(rn)}
+rn.value=t;rn.style.height='auto';rn.style.height=rn.scrollHeight+2+'px';rn.focus();rn.select();return fin('Выделено — нажми ⌘C')}
+const i=+x.dataset.i,r=R[i];
+pr.querySelectorAll('.pr-h').forEach(h=>h.textContent='');
+if(r.g=='nado'){x.nextElementSibling.textContent='Снять можно только словами в чате';return}
+if(K.i==i&&Date.now()-K.t<400)return;K={i,t:Date.now()};
+r.on=!r.on;x.setAttribute('aria-checked',r.on);sbros();itog()};
+itog()}catch(x){const c=document.getElementById('pr');if(c)c.innerHTML='<p style="color:var(--text-danger);font-size:14px">Виджет проверок не нарисовался: '+String(x?.message??x).replace(/[<&]/g,'')+'. Скажи чату «виджет не нарисовался» — он перерисует.</p>'}};
 window.Otvet=D=>{try{
 const dc=document,ot=dc.getElementById('ot'),Ls=a=>[].concat(a??[]).filter(x=>x!=null&&x!==''),
 e=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),
